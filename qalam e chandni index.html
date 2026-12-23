@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3cbe0'/%3E%3Cg fill='none' stroke='%237b3b8c' stroke-width='4'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Hind:wght@400;500;600;700&family=Arima:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind:wght@400;500;600;700&family=Arima:wght@600&display=swap" rel="stylesheet">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("anim")</script>
 <style>
 /* ---------- Theme colors ---------- */
@@ -28,7 +28,6 @@
   --foil:linear-gradient(120deg,#a87a24 0%,#e2bd66 30%,#fff0c0 50%,#d9ae50 70%,#a87a24 100%);
   --head:"Arima","Noto Serif",Georgia,serif;
   --text:"Hind","Inter",system-ui,sans-serif;
-  --script:"Great Vibes",cursive;
   --arabic:"Amiri","Noto Naskh Arabic",serif;
   --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' fill='none' stroke='%237b3b8c'%3E%3Crect x='25' y='25' width='38' height='38'/%3E%3Crect x='25' y='25' width='38' height='38' transform='rotate(45 44 44)'/%3E%3Cpath d='M44 0v17M44 71v17M0 44h17M71 44h17'/%3E%3C/svg%3E");
   --band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' fill='none' stroke='%237b3b8c' stroke-width='2'%3E%3Crect x='16' y='6' width='16' height='16'/%3E%3Crect x='16' y='6' width='16' height='16' transform='rotate(45 24 14)'/%3E%3Cpath d='M0 9l5 5-5 5M48 9l-5 5 5 5'/%3E%3C/svg%3E");
@@ -186,33 +185,9 @@ select,input[type=text],input[type=number]{width:100%;min-height:54px;padding:10
 .pack li{position:relative;padding-left:26px;line-height:1.45}
 .pack li::before{content:"";position:absolute;left:3px;top:.48em;width:10px;height:10px;background:var(--rose);transform:rotate(45deg)}
 .badge{background:var(--rose);color:#fff;font-weight:600;padding:3px 16px;border-radius:999px;margin-bottom:12px}
-.sample{display:block;padding:0;border:0;background:none;cursor:pointer;text-align:center;border-radius:16px}
-.sample .card{border-radius:16px;box-shadow:0 10px 26px #55246633;transition:transform .3s}
 .cap{display:block;margin-top:12px;line-height:1.35;font-size:1rem;color:var(--muted)}
 .cap b{display:block;font-weight:600;color:var(--ink)}
 .pack.best .cap{color:#5c3d68}
-@media (hover:hover){.sample:hover .card{transform:translateY(-6px)}}
-/* One card: 360 x 640 artboard, 1em = 16 units at any size */
-.card{display:block;position:relative;overflow:hidden;aspect-ratio:9/16;container-type:inline-size;font-family:var(--text)}
-.card svg{position:absolute;inset:0;width:100%;height:100%}
-.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;text-align:center;font-size:4.444cqw;line-height:1.4}
-.face>span{display:block}
-.face .ar{font-size:1.65em;color:var(--hi);line-height:1.6}
-.face .who{font:400 3em/1.05 var(--script);color:var(--hi)}
-.face .who i{display:block;font:400 .36em/1.5 var(--text);color:inherit}
-.face .who.small{font-size:2.1em}
-.face .who.small i{display:inline;font-size:.5em}
-.face .when{font-weight:600;font-size:1.15em}
-.face .ttl{font:600 1.75em/1.15 var(--head);color:var(--hi)}
-.face .pill{background:var(--hi);color:var(--on);font-weight:600;border-radius:9em;padding:.5em 1.1em}
-.face .fn b{display:block;font:600 1.3em/1.2 var(--head);color:var(--hi)}
-.face .clock{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
-.face .clock span{border:1px solid var(--hi);border-radius:.7em;padding:.4em .8em;min-width:5.6em}
-.face .clock b{display:block;font:600 1.9em/1.1 var(--head);color:var(--hi)}
-.face .pics{display:flex;margin:.4em 0}
-.face .pics span{width:7.4em;height:9.2em;display:grid;place-items:center;background:var(--hi);color:var(--on);border:.4em solid #fff;box-shadow:0 .3em 1em #0003;transform:rotate(-5deg)}
-.face .pics span+span{transform:rotate(5deg) translateY(.7em);margin-left:-.6em}
-.cbody>.card{width:min(100%,calc((100dvh - 140px)*.5625))}
 
 /* Testimonials */
 .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;margin-top:40px}
@@ -321,7 +296,7 @@ footer a{padding-block:6px}
   .ownrow{padding:24px 20px}
   .opts{grid-template-columns:1fr 1fr}
   .samples{grid-template-columns:repeat(3,158px);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-24px;padding:8px 24px 16px}
-  .sample{scroll-snap-align:center}
+  .samples>*{scroll-snap-align:center}
   .facts{gap:12px 20px;justify-content:space-between}
   .facts b{font-size:1.35rem}
 }
@@ -433,12 +408,7 @@ footer a{padding-block:6px}
           <div><h3>Silver pack</h3><p>Ek page ka card, khulne ka andaaz sabka alag.</p></div>
           <p class="cost">₹99</p>
         </div>
-        <div class="cards samples" data-samples="silver">
-          <div class="one">
-            <button class="shot" type="button" data-card="sparkle-curtain" data-name="Sitaron ka Parda" data-plan="Silver Pack (Basic)" data-cost="99" aria-label="Sitaron ka Parda ka demo yahin dekhein"><img src="cards/img/sparkle-curtain-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
-            <h4>Sitaron ka Parda</h4>
-            <p>Parda hatao, card saamne</p>
-          </div>
+        <div class="cards samples" >
           <div class="one">
             <button class="shot" type="button" data-card="gulab-baarish" data-name="Gulab ki Baarish" data-plan="Silver Pack (Basic)" data-cost="99" aria-label="Gulab ki Baarish ka demo yahin dekhein"><img src="cards/img/gulab-baarish-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
             <h4>Gulab ki Baarish</h4>
@@ -898,43 +868,6 @@ document.querySelectorAll(".zoom").forEach(b => b.onclick = () => {
   box.showModal();
 });
 box.onclick = e => { if (e.target === box || e.target.closest("button")) box.close(); };
-
-/* ---------- Digital card samples ---------- */
-const art = {
-  flower: (x, y, r, a, b, n = 6) => `<g transform="translate(${x} ${y})">` + [[1, a], [.66, b]].map(([k, c], j) =>
-    Array.from({ length: n }, (_, i) => `<ellipse cy="${-r * .55 * k}" rx="${r * .36 * k}" ry="${r * .5 * k}" fill="${c}" stroke="#ffffff55" stroke-width=".8" transform="rotate(${i * 360 / n + j * 30})"/>`).join("")).join("") +
-    `<circle r="${r * .15}" fill="#e9b44c"/></g>`,
-  leaf: (x, y, l, d, c) => `<path d="M0 0Q${l / 2} ${-l * .3} ${l} 0Q${l / 2} ${l * .3} 0 0" fill="${c}" transform="translate(${x} ${y}) rotate(${d})"/>`,
-  spray: (x, y, d, l, c) => `<g transform="translate(${x} ${y}) rotate(${d})"><path d="M0 0H${l}" stroke="${c}" stroke-width="1.5"/>` +
-    [.25, .45, .65, .85].map(k => art.leaf(l * k, 0, l * .24, -42, c) + art.leaf(l * k, 0, l * .24, 42, c)).join("") + art.leaf(l, 0, l * .2, 0, c) + `</g>`,
-  // Bouquet for the top left corner; at() turns it into the other corners
-  bunch: (a, b, c, g) => art.spray(40, 40, 4, 150, g) + art.spray(40, 40, 86, 165, g) + art.spray(40, 40, 42, 95, g) +
-    art.flower(42, 40, 46, a, b) + art.flower(104, 28, 28, c, a) + art.flower(28, 108, 30, c, a) + art.flower(88, 78, 18, b, c) + art.flower(150, 18, 15, a, b) + art.flower(16, 160, 16, a, b),
-  at: (corner, s) => `<g transform="${{ tl: "", tr: "translate(360 0) scale(-1 1)", bl: "translate(0 640) scale(1 -1)", br: "translate(360 640) scale(-1 -1)" }[corner]}">${s}</g>`,
-  star: (x, y, r, c, w = 1.5) => `<g fill="none" stroke="${c}" stroke-width="${w}" transform="translate(${x} ${y})"><rect x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}"/><rect x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" transform="rotate(45)"/></g>`,
-  tiles: (id, c, o) => `<defs><pattern id="${id}" width="60" height="60" patternUnits="userSpaceOnUse">${art.star(30, 30, 13, c, 1.2)}<path d="M30 0V11M30 49V60M0 30H11M49 30H60" stroke="${c}" stroke-width="1.2"/></pattern></defs><rect width="360" height="640" fill="url(#${id})" opacity="${o}"/>`,
-};
-const corners = (s, list) => list.map(c => art.at(c, s)).join("");
-// bg, text colour, highlight, padding (top, side, bottom out of 360 x 640), names, artwork
-const SAMPLES = [
-    { name: "Gulabi Phool", bg: "#fff3f5", ink: "#5a2236", hi: "#a8325a", on: "#fff", pad: [120, 40, 120], who: ["Zoya", "Arman"],
-      art: () => corners(art.bunch("#f2a3b7", "#d96a8a", "#f9ccd6", "#8fae8b"), ["tl", "br"]) },
-    { name: "Noor", bg: "#fbf5e6", ink: "#4b3a17", hi: "#8a6420", on: "#fff", pad: [90, 58, 90], who: ["Mariam", "Yusuf"],
-      art: () => art.tiles("t-noor", "#c39a45", .55) + `<rect x="42" y="42" width="276" height="556" fill="#fffdf6" stroke="#b98d38" stroke-width="2"/><rect x="50" y="50" width="260" height="540" fill="none" stroke="#b98d38"/>` }
-];
-// Sample dates stay about two months ahead
-const nikah = new Date(); nikah.setDate(nikah.getDate() + 60); nikah.setHours(19, 0, 0, 0);
-const MONTHS = "January February March April May June July August September October November December".split(" ");
-const day = add => { const d = new Date(nikah); d.setDate(d.getDate() + add); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
-const faceHTML = s => `<p class="ar" dir="rtl" lang="ar">بَارَكَ اللَّهُ لَكُمَا</p><p>Nikah ki dawat</p><p class="who">${s.who[0]}<i>aur</i>${s.who[1]}</p><p class="when">${day(0)} ${nikah.getFullYear()}</p><p>Shaam 7 baje<br>Gulshan Banquet, Lucknow</p>`;
-const cardHTML = s => `<span class="card" style="background:${s.bg};color:${s.ink};--hi:${s.hi}"><svg viewBox="0 0 360 640" aria-hidden="true">${s.art()}</svg><span class="face" style="padding:${s.pad.map(n => n / 16 + "em").join(" ")}">${faceHTML(s).replace(/<(\/?)p\b/g, "<$1span")}</span></span>`;
-SAMPLES.forEach(s => {
-  const d = document.createElement("div");
-  d.className = "one";
-  d.innerHTML = `<button type="button" class="shot" aria-label="${s.name} ka demo yahin dekhein">${cardHTML(s)}<span class="tap" aria-hidden="true">Demo dekhein</span></button><h4>${s.name}</h4><p>Ek page ka card</p>`;
-  d.firstChild.onclick = () => openCard(s.name, "Silver Pack (Basic)", 99, cardHTML(s));
-  document.querySelector("[data-samples]").append(d);
-});
 
 // Real invitations open here, inside this page. The phone's back button closes them.
 const card = $("card");
