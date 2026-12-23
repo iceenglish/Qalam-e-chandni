@@ -34,7 +34,7 @@ input,select{width:100%;min-height:48px;padding:6px 12px;border:1px solid var(--
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 h1,h2,h3{font-family:Gloock,serif;font-weight:400;line-height:1.15}h2{font-size:32px}
 #w{background:#f8f0e0}#iv{background:linear-gradient(#1a2636,#1d2b3f)}#dt{background:linear-gradient(#1d2b3f,#2b3f57)}#ev{background:linear-gradient(#2b3f57,#4b627a)}#cp{background:linear-gradient(#4b627a,#c4c4bd 130px,#e9dfcc 60%,#f8f0e0)}
-#hero{background:#16202e}#hero>img{object-fit:cover}#top{position:absolute;left:0;right:0;top:21svh;color:#fdf1da;text-shadow:0 2px 14px #0b1420,0 0 34px #0b1420}#top h1{font-size:15.500cqw;line-height:1.08;margin:10px 0 14px}#top h1 i{display:block;font:italic 400 .4em/1.35 Gloock,serif;color:#f6c988}#top .w{font-size:17px;font-weight:500}
+#hero{background:#16202e}#hero>img{object-fit:cover;object-position:50% 12%}#top{position:absolute;left:0;right:0;top:21svh;color:#fdf1da;text-shadow:0 2px 14px #0b1420,0 0 34px #0b1420}#top h1{font-size:15.500cqw;line-height:1.08;margin:10px 0 14px}#top h1 i{display:block;font:italic 400 .4em/1.35 Gloock,serif;color:#f6c988}#top .w{font-size:17px;font-weight:500}
 #hero::after{content:"";position:absolute;z-index:6;left:0;right:0;bottom:0;height:90px;background:linear-gradient(#1a263600,#1a2636);pointer-events:none}
 #gl{z-index:4;pointer-events:none}#gate{touch-action:none;cursor:grab}#dn{position:absolute;z-index:8;left:50%;translate:-50% 0;bottom:20px;min-height:44px;padding:0 20px;color:#fdf1da;font-weight:500;opacity:0;transition:opacity 1s 1s;white-space:nowrap}.seen #dn{opacity:1}
 #hint{position:absolute;left:0;right:0;bottom:16svh;color:#fff;font-weight:500;font-size:17px;text-shadow:0 1px 8px #0f1b29}#hint svg{margin:0 auto 6px;animation:sw 2.600s ease-in-out infinite}@keyframes sw{50%{transform:translateX(46px) rotate(8deg)}0%,100%{transform:translateX(-46px) rotate(-8deg)}}
@@ -139,7 +139,7 @@ const stroke=(a,b,r=27)=>{const n=Math.max(1,Math.hypot(b[0]-a[0],b[1]-a[1])/(r*
 const runDrips=d=>{drips=drips.filter(q=>{const s=q.v*d*(.5+.9*Math.abs(Math.sin(q.y*.09+q.x)));for(let k=0;k<=s;k+=1)dab(q.x+Math.sin((q.y+k)*.07)*1.2,q.y+k,q.r*1.5);q.y+=s;q.l-=s;return q.l>0&&q.y<MH})};
 const open_=()=>{const x=MW*.10|0,y=MH*.20|0,w=MW*.80|0,h=MH*.42|0,d=mg.getImageData(x,y,w,h).data;let n=0,c=0;for(let i=0;i<d.length;i+=4*37){c++;if(d[i]>120)n++}return n/c};
 const frag=`uniform sampler2D B,F,M;uniform float cl,rn;
-vec2 cv(vec2 p){float ia=.4796,ca=R.x/R.y;if(ca<ia)p.x=(p.x-.5)*ca/ia+.5;else p.y=(p.y-.5)*ia/ca+.5;return p;}
+vec2 cv(vec2 p){float ia=.4796,ca=R.x/R.y;if(ca<ia)p.x=(p.x-.5)*ca/ia+.5;else p.y=(p.y-.12)*ia/ca+.12;return p;}
 vec2 run(vec2 u,float N,float sd){float cx=floor(u.x*N),sh=h2(vec2(cx,sd));float L=.95,y=u.y/L-T*(.10+.13*sh)+sh*17.;float iy=floor(y),f=y-iy;float a=h2(vec2(cx,iy+sd)),b=h2(vec2(iy+sd,cx+9.));if(b>.35+.6*rn)return vec2(0.);
  float py=.62+.30*sin(T*(.5+a)+a*40.)*sin(T*.37+b*20.);float ox=(a-.5)*.55+.07*sin(u.y*23.+a*9.)+.03*sin(u.y*61.);float dx=fract(u.x*N)-.5-ox,dy=(f-py)*L*N;float r=.17+.12*b;float d=length(vec2(dx,dy*(dy<0.?.62:1.)));float m=smoothstep(r,0.,d);
  float up=clamp(f/py,0.,1.),tw=r*.62*sqrt(up);float tr=dy<0.?smoothstep(tw,tw*.35,abs(dx))*smoothstep(0.,.25,up):0.;float q=fract(u.y*N*1.7+a);float bd=smoothstep(.10,0.,length(vec2(dx-.03*sin(u.y*90.),(q-.5)*.58)))*tr*.8;return vec2(m+bd,tr);}
