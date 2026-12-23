@@ -169,12 +169,12 @@ select,input[type=text],input[type=number]{width:100%;min-height:54px;padding:10
 .phead .badge{display:inline-block}
 .pack>.btn{align-self:flex-start;margin-top:auto}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.p-silver .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
+:is(.p-silver,.p-gold) .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
 .p-platinum .cards{grid-template-columns:1fr 1fr}
 .p-royal .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-.p-silver ul,.p-royal ul,.p-platinum ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.p-silver ul,.p-gold ul,.p-royal ul,.p-platinum ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 @media (min-width:1021px){.special{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.special ul{grid-template-columns:1fr 1fr}
-.p-gold,.p-platinum{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:40px}.p-gold{grid-template-columns:3fr 2fr}:is(.p-gold,.p-platinum) .phead{grid-column:1/-1}:is(.p-gold,.p-platinum) .cards{grid-row:2/4}:is(.p-gold,.p-platinum) ul{margin-top:0;align-content:center;grid-template-columns:1fr}}
+.p-platinum{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:40px}.p-platinum .phead{grid-column:1/-1}.p-platinum .cards{grid-row:2/4}.p-platinum ul{margin-top:0;align-content:center;grid-template-columns:1fr}}
 .info{display:flex;flex-direction:column;align-items:flex-start}
 .pack p{color:var(--muted);margin-top:6px}
 .pack h3{font-size:1.9rem}
@@ -244,7 +244,7 @@ select,input[type=text],input[type=number]{width:100%;min-height:54px;padding:10
 @media (max-width:620px){.special ul{grid-template-columns:1fr}.special .actions,.special .btn{width:100%}.pack .p-royal,.p-royal .cards{grid-template-columns:1fr 1fr}.cards{gap:20px 14px}.tap{bottom:10px;padding:5px 12px}}
 
 
-@media (max-width:620px){.p-silver .cards{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:148px;gap:20px 14px}}
+@media (max-width:620px){:is(.p-silver,.p-gold) .cards{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:148px;gap:20px 14px}}
 /* Why us */
 .why{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px)}
 .why{align-items:center}
@@ -368,7 +368,7 @@ footer a{padding-block:6px}
         <li><b>Free</b>Delivery</li>
       </ul>
     </div>
-    <div class="fan" role="img" aria-label="Digital wedding cards ke namoone"><img src="cards/img/floral-wreath-3.webp" width="390" height="694" alt=""><img src="cards/img/sheesh-mahal-3.webp" width="390" height="694" alt=""><img src="cards/img/peach-sunset-3.webp" width="390" height="694" alt=""></div>
+    <div class="fan" role="img" aria-label="Digital wedding cards ke namoone"><img src="cards/img/shaadi-ki-gaadi-3.webp" width="390" height="694" alt=""><img src="cards/img/sheesh-mahal-3.webp" width="390" height="694" alt=""><img src="cards/img/peach-sunset-3.webp" width="390" height="694" alt=""></div>
   </div>
 </section>
 
@@ -471,24 +471,59 @@ footer a{padding-block:6px}
       </article>
       <article class="pack p-gold best">
         <div class="phead">
-          <div><span class="badge">Most popular</span><h3>Gold pack</h3><p>Animated slides, music aur venue location ke saath.</p></div>
+          <div><span class="badge">Most popular</span><h3>Gold pack</h3><p>Paanch slides, music aur RSVP. Har card swipe karne par alag chalta hai.</p></div>
           <p class="cost">₹399</p>
         </div>
-        <div class="cards samples">
+        <div class="cards samples" >
           <div class="one">
-            <button class="shot" type="button" data-card="pastel-floral" data-name="Pastel Gulab" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Pastel Gulab ka demo yahin dekhein"><img src="cards/img/pastel-floral-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
-            <h4>Pastel Gulab</h4>
-            <p>Teen functions, phoolon wala countdown</p>
+            <button class="shot" type="button" data-card="shaadi-ki-gaadi" data-name="Shaadi ki Gaadi" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Shaadi ki Gaadi ka demo yahin dekhein"><img src="cards/img/shaadi-ki-gaadi-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Shaadi ki Gaadi</h4>
+            <p>Swipe karein, gaadi chalti hai</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="floral-wreath" data-name="Phoolon ki Bahaar" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Phoolon ki Bahaar ka demo yahin dekhein"><img src="cards/img/floral-wreath-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
-            <h4>Phoolon ki Bahaar</h4>
-            <p>Pastel gulab, love story, sawaal-jawaab</p>
+            <button class="shot" type="button" data-card="subah-se-shaam" data-name="Subah se Shaam" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Subah se Shaam ka demo yahin dekhein"><img src="cards/img/subah-se-shaam-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Subah se Shaam</h4>
+            <p>Suraj se chaand tak ka safar</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="royal-maroon" data-name="Laal Gulab" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Laal Gulab ka demo yahin dekhein"><img src="cards/img/royal-maroon-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
-            <h4>Laal Gulab</h4>
-            <p>Mahal, fawwara aur laal gulab</p>
+            <button class="shot" type="button" data-card="dastaan-ki-kitaab" data-name="Dastaan ki Kitaab" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Dastaan ki Kitaab ka demo yahin dekhein"><img src="cards/img/dastaan-ki-kitaab-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Dastaan ki Kitaab</h4>
+            <p>Kitaab ke panne palatte hain</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="phoolon-ki-bel" data-name="Phoolon ki Bel" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Phoolon ki Bel ka demo yahin dekhein"><img src="cards/img/phoolon-ki-bel-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Phoolon ki Bel</h4>
+            <p>Bel upar chadhti jaati hai</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="kashmir-ki-wadi" data-name="Kashmir ki Wadi" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Kashmir ki Wadi ka demo yahin dekhein"><img src="cards/img/kashmir-ki-wadi-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Kashmir ki Wadi</h4>
+            <p>Dal jheel par shikara</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="taaron-ka-naqsha" data-name="Taaron ka Naqsha" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Taaron ka Naqsha ka demo yahin dekhein"><img src="cards/img/taaron-ka-naqsha-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Taaron ka Naqsha</h4>
+            <p>Taare jud kar tasveer bante hain</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="dar-ba-dar" data-name="Darwaze Dar Darwaze" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Darwaze Dar Darwaze ka demo yahin dekhein"><img src="cards/img/dar-ba-dar-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Darwaze Dar Darwaze</h4>
+            <p>Ek mehrab ke andar doosri</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="mehndi-ka-chakkar" data-name="Mehndi ka Chakkar" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Mehndi ka Chakkar ka demo yahin dekhein"><img src="cards/img/mehndi-ka-chakkar-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Mehndi ka Chakkar</h4>
+            <p>Mehndi ka pahiya ghoomta hai</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="basant-ki-patang" data-name="Basant ki Patang" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Basant ki Patang ka demo yahin dekhein"><img src="cards/img/basant-ki-patang-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Basant ki Patang</h4>
+            <p>Patang shehar par udti hai</p>
+          </div>
+          <div class="one">
+            <button class="shot" type="button" data-card="purane-postcards" data-name="Purane Postcards" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="Purane Postcards ka demo yahin dekhein"><img src="cards/img/purane-postcards-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">Demo dekhein</span></button>
+            <h4>Purane Postcards</h4>
+            <p>Postcard ek ek karke hatayein</p>
           </div>
         </div>
         <ul>
