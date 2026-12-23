@@ -120,7 +120,7 @@ const month=()=>{const n=new Date(Date.UTC(YY,MM,0)).getUTCDate(),o=(new Date(Da
 $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc);$('gc').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:st(CARD.start)+'/'+st(CARD.end),ctz:CARD.zone,location:loc});
 $('f').onsubmit=e=>{e.preventDefault();const y=!$('fy').selectedIndex;open('https://wa.me/'+CARD.whatsapp+'?text='+encodeURIComponent('Assalamu alaikum, RSVP: '+title+'\nName: '+($('fnm').value.trim()||'-')+'\nComing: '+$('fy').value+(y?'\nGuests: '+($('fg').value||1):'')),'_blank','noopener')}}
 // ---- opening and scrolling
-const see=(e,f,th=.35)=>new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();f(e)}},{threshold:th}).observe(e);let whenDone=[];
+const see=(e,f,th=.35)=>new IntersectionObserver((x,o)=>{if(x.some(q=>q.isIntersecting)){o.disconnect();f(e)}},{threshold:th}).observe(e);let whenDone=[];
 function finish(){if(done)return;done=true;$('gate').remove();B.classList.add('seen');B.classList.remove('lock');$$('.r').forEach(e=>see(e,()=>e.classList.add('on'),.2));whenDone.forEach(f=>f())}
 async function begin(){if(busy)return;busy=true;B.classList.add('going');try{await opener()}catch(e){console.error(e)}finish()}
 const gate=$('gate');gate.onclick=()=>begin();gate.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();begin()}};

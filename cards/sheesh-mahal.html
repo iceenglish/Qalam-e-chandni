@@ -361,7 +361,7 @@ function greet(){const g=guest||tx('dear guest');el('greet').textContent='Assala
 
 const io=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.18});
 const vo=new IntersectionObserver(L=>L.forEach(x=>x.target.classList.toggle('vis',x.isIntersecting)),{rootMargin:'60px 0px'});let autoD=false;
-let open=false;function watch(){if(!open)return;$$('.pic,.kb,.ev,#fin,#gate,#paper,#rs').forEach(e=>vo.observe(e));if(!autoD){autoD=true;new IntersectionObserver((L,o)=>{if(L[0].isIntersecting){o.disconnect();[[30,80],[70,84],[50,88]].forEach(([x,y],i)=>setTimeout(()=>float(x,y,1),600+i*900))}},{threshold:.5}).observe(el('wt'))}$$('.rv:not(.in),.ev:not(.in),#hero:not(.in)').forEach(e=>io.observe(e))}
+let open=false;function watch(){if(!open)return;$$('.pic,.kb,.ev,#fin,#gate,#paper,#rs').forEach(e=>vo.observe(e));if(!autoD){autoD=true;new IntersectionObserver((L,o)=>{if(L.some(q=>q.isIntersecting)){o.disconnect();[[30,80],[70,84],[50,88]].forEach(([x,y],i)=>setTimeout(()=>float(x,y,1),600+i*900))}},{threshold:.5}).observe(el('wt'))}$$('.rv:not(.in),.ev:not(.in),#hero:not(.in)').forEach(e=>io.observe(e))}
 if(0)document.body.insertAdjacentHTML('beforeend','<div id="lg" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="ur" lang="ur">اردو</button><button data-l="hi" lang="hi">हिंदी</button></div>');
 const setL=l=>{LANG=l;document.documentElement.classList.toggle('ur',l=='ur');$$('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));render();translate();try{localStorage.setItem('lang',l)}catch(x){}};
 $$('#lg button').forEach(b=>b.onclick=()=>{vib();setL(b.dataset.l)});
