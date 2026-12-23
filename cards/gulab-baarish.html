@@ -107,5 +107,6 @@ const fit=()=>{const b=c.getBoundingClientRect();c.width=b.width;c.height=b.heig
 const go=n=>{x.clearRect(0,0,c.width,c.height);for(const f of P){if(K!='star'){f.y+=up?-f.v:f.v;f.x+=Math.sin(f.y/40+f.p)*.4}if(f.y>c.height+9)f.y=-9;if(f.y<-10)f.y=c.height+8;x.globalAlpha=K=='star'||up?.35+.6*Math.abs(Math.sin(n/900+f.p)):.8;x.fillStyle=f.c;x.save();x.translate(f.x,f.y);x.rotate(f.y/50+f.p);x.beginPath();x.ellipse(0,0,f.r,K=='petal'?f.r*.55:f.r,0,0,7);x.fill();x.restore()}requestAnimationFrame(go)};requestAnimationFrame(go)}
 }
 </script>
+<script src="nasheed.js"></script>
 </body>
 </html>

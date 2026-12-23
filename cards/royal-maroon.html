@@ -293,10 +293,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   for(i=0;i<16;i++){var e=document.createElement('div'),c=pc[i%4];e.className='fpt';e.style.left=(i*6.3+Math.random()*4)+'%';e.style.animationDuration=(11+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.innerHTML='<i style="--w:'+(10+Math.random()*10)+'px;--a:'+c[0]+';--b:'+c[1]+';--s:'+(2.4+Math.random()*2.5)+'s"></i>';fp.appendChild(e)}
   var env=$('env'),hero=$('hero'),ac=null,playing=false,sp,si;
   for(si=0;si<26;si++){sp=document.createElement('s');sp.style.left=(6+Math.random()*88)+'%';sp.style.top=(2+Math.random()*80)+'%';sp.style.animationDelay=(Math.random()*3.4)+'s';hero.appendChild(sp)}
-  function music(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();var g=ac.createGain();g.gain.value=.07;var fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=800;fl.connect(g);g.connect(ac.destination);[146.83,174.61,220,293.66,349.23].forEach(function(fr,k){var o=ac.createOscillator(),lg=ac.createGain(),l=ac.createOscillator(),lm=ac.createGain();o.frequency.value=fr;lg.gain.value=.5;l.frequency.value=.1+k*.04;lm.gain.value=.4;l.connect(lm);lm.connect(lg.gain);o.connect(lg);lg.connect(fl);o.start();l.start()});playing=true}else if(ac.state==='running'){ac.suspend();playing=false}else{ac.resume();playing=true}}catch(x){}
-    $('mi').innerHTML=playing?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>'}
-  $('mus').addEventListener('click',music);
-  $('seal').addEventListener('click',function(){env.classList.add('open');setTimeout(function(){hero.classList.add('shown');root.classList.remove('lock')},900);setTimeout(function(){env.classList.add('gone')},2000);music()});
+    $('seal').addEventListener('click',function(){env.classList.add('open');setTimeout(function(){hero.classList.add('shown');root.classList.remove('lock')},900);setTimeout(function(){env.classList.add('gone')},2000)});
   var t=new Date('2027-04-04T16:30:00').getTime();
   function pad(v){return v<10?'0'+v:''+v}
   function tick(){var n=Math.max(0,t-Date.now()),v=[Math.floor(n/864e5),Math.floor(n%864e5/36e5),Math.floor(n%36e5/6e4),Math.floor(n%6e4/1e3)];['d','h','m','s'].forEach(function(k,j){$(k).textContent=pad(v[j])})}
@@ -310,5 +307,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
 })();
 </script>
+<script src="nasheed.js" data-button="mus"></script>
 </body>
 </html>

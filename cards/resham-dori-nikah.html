@@ -116,7 +116,6 @@ const CARD={
  times:'Nikah at 6:00 pm, dinner to follow',
  venue:'Noor Mahal Lawns', address:'Gomti Nagar, Lucknow, Uttar Pradesh', city:'Lucknow',
  whatsapp:'917078662106',      // RSVP messages come to this number
- nasheed:'',                   // leave '' for the built-in daff and humming, or put a link to an mp3 you may use
  functions:[                   // photo: leave '' for the picture in the card, or put a photo link
   {name:'Haldi',when:'Thursday, 8 April, 4:00 pm',where:'Rahman Residence',art:'p_haldi',photo:''},
   {name:'Mehendi',when:'Friday, 9 April, 7:00 pm',where:'Rahman Residence',art:'p_mehendi',photo:''},
@@ -168,7 +167,7 @@ function lace(){const g=$('gate'),W=g.clientWidth,H=g.clientHeight,dx=W*.108,ys=
  for(const s of[-1,1]){const p=R(s),L=len(p),tot=L[0]+L[1]+(ez>.82?L[2]*(ez-.82)/.18*.9:0);let cut=Math.min(1,ez/.82)*(L[0]+L[1])+(ez>.82?(ez-.82)/.18*L[2]*.92:0),i=0;while(i<2&&cut>L[i])cut-=L[i++];const f=Math.min(1,cut/L[i]),a=p[i],b=p[i+1],st=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];const pts=[st,...p.slice(i+1)];if(q>1.01)continue;let d='';if(ez>.02&&ez<.99){const w=Math.sin(performance.now()/160+s)*7;d=`M${st[0]-s*(i%2?-1:1)*13} ${st[1]+13+w}Q${st[0]-s*4} ${st[1]-9-w*.4} ${st}`}else d=`M${st}`;d+=pts.slice(1).map(k=>'L'+k).join('');for(const[c,w]of[['#1d3a5566',W*.031],['#8a6529',W*.026],['#e8cb91',W*.0215],['#fffbea',W*.005]])out+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${c=='#1d3a5566'?'transform="translate(2 4)"':''}/>`}
  let ey='';for(let i=0;i<3;i++)for(const s of[-1,1]){const[x,y]=E(s,i),r=W*.0135;ey+=`<circle cx="${x}" cy="${y}" r="${r*1.7}" fill="#c99548"/><circle cx="${x}" cy="${y}" r="${r*1.7}" fill="none" stroke="#fff0cc" stroke-width="${r*.45}" stroke-dasharray="${r*.42} ${r*.47}"/><circle cx="${x}" cy="${y}" r="${r}" fill="#1d3a55"/>`}
  $('lace').innerHTML=ey+out;const late=Math.max(0,(ez-.6)/.4);$('bow').style.transform=`translateY(${K[1]}px) scale(${1-late*.42},${1+late*.06})`;$('bow').style.opacity=q>1?Math.max(0,1-(q-1)*2.2):1;$('lace').style.opacity=1-op*9;$('ct').style.opacity=q>.55?0:1;$('hint').style.opacity=q>.06?0:1}
-async function open_(){if(busy)return;busy=true;const id=run;sound(true,1);$('skip').classList.add('on');gate.style.cursor='default';
+async function open_(){if(busy)return;busy=true;const id=run;$('skip').classList.add('on');gate.style.cursor='default';
  const W=gate.clientWidth,H=gate.clientHeight,q0=Math.min(q,.95),lit=[0,0,0];await tween(2300*(1-q0*.6),t=>{q=q0+(1-q0)*t;lace();[.3,.62,.9].forEach((k,i)=>{if(q>k&&!lit[i]){lit[i]=1;for(const s of[-1,1])spark(W/2+s*W*.108,H*[.415,.485,.555][i],7)}})},t=>t);if(id!=run)return;
  await tween(600,t=>{q=1+t;lace()},t=>t*t);await tween(3000,t=>{op=t*1.4;draw();$('lace').style.opacity=1-t*7;if(t>.62)$('em').classList.add('on')});if(id!=run)return;if(!fast)burst(W/2,H*.36,46);
  for(let i=0;i<27&&!fast&&id==run;i++){draw();await wait(100)}if(id!=run)return;$('em').classList.remove('on');await wait(fast?0:350);await tween(3100,t=>{vl=t*1.42;draw()});if(id!=run)return;finish()}
@@ -197,26 +196,8 @@ const loc=CARD.venue+', '+CARD.address,title='Nikah of '+CARD.bride+' & '+CARD.g
 $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc);$('gc').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:st(CARD.start)+'/'+st(CARD.end),ctz:CARD.zone,location:loc});
 $('f').onsubmit=e=>{e.preventDefault();const y=!$('fy').selectedIndex;open('https://wa.me/'+CARD.whatsapp+'?text='+encodeURIComponent('Assalamu alaikum, RSVP: '+title+'\nName: '+($('fnm').value.trim()||'-')+'\nComing: '+$('fy').value+(y?'\nGuests: '+($('fg').value||1):'')),'_blank','noopener')};
 
-// ---- an original nasheed-style piece made in the browser: daff, claps and humming voices, no other instruments
-let ac=null,on=false,asked=false,tm=0,file=null;
-function nasheed(c,dest){const q=.36,D=c.sampleRate,room=c.createConvolver(),wet=c.createGain(),dry=c.createGain(),lim=c.createDynamicsCompressor(),ir=c.createBuffer(2,D*2.4,D);for(let h=0;h<2;h++){const b=ir.getChannelData(h);for(let i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/b.length,3.2)}room.buffer=ir;wet.gain.value=.34;dry.gain.value=.8;lim.threshold.value=-12;dry.connect(lim);room.connect(wet).connect(lim);{const o=c.createGain();o.gain.value=1.7;lim.connect(o).connect(dest)}
- const noise=c.createBuffer(1,D*.4,D),nb=noise.getChannelData(0);for(let i=0;i<nb.length;i++)nb[i]=Math.random()*2-1;const send=(n,w=1)=>{n.connect(dry);const g=c.createGain();g.gain.value=w;n.connect(g).connect(room)};
- const env=(t,v,a,d)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);return g};
- const hit=(t,f,Q,v,d)=>{const s=c.createBufferSource(),b=c.createBiquadFilter(),g=env(t,v,.002,d);s.buffer=noise;b.type='bandpass';b.frequency.value=f;b.Q.value=Q;s.connect(b).connect(g);send(g,.7);s.start(t);s.stop(t+d+.05)};
- const dum=(t,v)=>{for(const[f,k,d]of[[92,1,.5],[148,.4,.3],[214,.18,.2]]){const o=c.createOscillator(),g=env(t,v*k,.004,d);o.frequency.setValueAtTime(f*1.5,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);o.connect(g);send(g,.5);o.start(t);o.stop(t+d+.1)}hit(t,420,1,v*.35,.05)},tek=(t,v)=>{hit(t,1900,1.4,v,.07);hit(t,5200,2,v*.35,.12)},clap=(t,v)=>{for(const k of[0,.011,.024])hit(t+k,1250,1.6,v,.09)};
- // one singer: a glottal buzz shaped by vowel formants, sliding between notes
- const VOW={oo:[[330,1,7],[800,.3,9],[2300,.05,11]],aa:[[690,1,6],[1120,.55,9],[2550,.13,12]]};
- const sing=(notes,t,oct,vol,pan,vw,late)=>{const T=notes.reduce((a,n)=>a+n[1],0)*q,o=c.createOscillator(),lfo=c.createOscillator(),ld=c.createGain(),a=c.createGain(),p=c.createStereoPanner(),lp=c.createBiquadFilter();t+=late;o.type='sawtooth';lfo.frequency.value=5+Math.random()*.7;ld.gain.setValueAtTime(0,t);lfo.connect(ld).connect(o.detune);lp.type='lowpass';lp.frequency.value=3200;p.pan.value=pan;o.detune.value=(Math.random()-.5)*13;a.gain.setValueAtTime(0,t);let x=t;for(const[n,l,z]of notes){const e=x+l*q;if(n===null){a.gain.setTargetAtTime(0,x,.06)}else{const f=196*2**(oct+n/12);if(x==t)o.frequency.setValueAtTime(f*.97,x);o.frequency.setTargetAtTime(f,x,.045);ld.gain.setTargetAtTime(0,x,.05);ld.gain.setTargetAtTime(l>=3?19:8,x+.3,.2);a.gain.setTargetAtTime(vol,x,.07);a.gain.setTargetAtTime(vol*.72,x+l*q*.6,.2)}x=e}a.gain.setTargetAtTime(0,t+T-.12,.09);
-  const F=VOW[vw];for(const[f,g,Q]of F){const b=c.createBiquadFilter(),k=c.createGain();b.type='bandpass';b.frequency.value=f*(oct>0?1.12:1);b.Q.value=Q;k.gain.value=g*2.3;lp.connect(b).connect(k).connect(a)}o.connect(lp);a.connect(p);send(p,1.25);o.start(t);lfo.start(t);o.stop(t+T+.7);lfo.stop(t+T+.7)};
- // 0 is G; the tune moves in a warm minor mode, 32 beats to a verse
- const A1=[[7,3],[8,1],[7,2],[5,2],[3,3],[5,1],[7,4]],A2=[[7,2],[10,2],[8,2],[7,2],[5,2],[3,1],[2,1],[0,4]],B1=[[12,3],[10,1],[12,2],[14,2],[15,3],[14,1],[12,4]],B2=[[12,2],[10,2],[8,2],[7,2],[8,1],[7,1],[5,2],[7,4]],low=[[0,8],[-4,8]],low2=[[-2,8],[0,8]];
- const verse=(t,k)=>{const lines=k%4<2?[A1,A2]:k%4==2?[B1,B2]:[B1,A2],full=k%4>0,vw=k%2?'aa':'oo';lines.forEach((L,i)=>{const s=t+i*16*q;sing(L,s,0,.17,-.12,vw,0);if(full){sing(L,s,0,.09,.45,vw,.025);sing(L,s,0,.09,-.5,vw,.018)}if(k%4==2)sing(L,s,-1,.1,.15,'oo',.01);sing(i?low2:low,s,-1,.1,.3,'oo',0);sing((i?low2:low).map(([n,l])=>[n+7,l]),s,-1,.06,-.35,'oo',.02)});
-  for(let b=0;b<32;b+=8){const s=t+b*q;dum(s,.42);tek(s+q,.09);tek(s+3*q,.12);dum(s+4*q,.36);tek(s+6*q,.13);if(b%16==8){tek(s+7*q,.09);tek(s+7.5*q,.08)}if(full){clap(s+2*q,.05);clap(s+6*q,.06)}}};
- return{len:32*q,verse}}
-function sound(w,auto){if(auto&&asked)return;asked=true;on=w;$('mu').setAttribute('aria-pressed',on);if(CARD.nasheed){if(!file){file=new Audio(CARD.nasheed);file.loop=true}on?file.play().catch(()=>{}):file.pause();return}
- if(!on){ac?.suspend();return}try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();const N=nasheed(ac,ac.destination);let k=0,next=ac.currentTime+.15;const more=()=>{if(next<ac.currentTime+4){N.verse(next,k++);next+=N.len}};more();tm=setInterval(more,1000)}ac.resume()}catch(x){console.warn(x)}}
-$('mu').onclick=()=>sound(!on);document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){file?.pause();ac?.suspend()}else{file?.play();ac?.resume()}});
 }
 </script>
+<script src="nasheed.js" data-button="mu"></script>
 </body>
 </html>

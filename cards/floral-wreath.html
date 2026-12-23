@@ -166,4 +166,5 @@ document.querySelectorAll('.q').forEach(function(q){q.onclick=function(){var o=q
 var g=1;$('pl').onclick=function(){$('gn').textContent=++g};$('mi').onclick=function(){if(g>1)$('gn').textContent=--g};
 $('form').onsubmit=function(e){e.preventDefault();$('ok').textContent='Thank you! This is a preview, so your reply was not sent.'};
 $('cal').onclick=function(e){e.preventDefault();var t='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Wedding of Juli & Luka\nDTSTART:20270614T143000\nDTEND:20270614T230000\nLOCATION:Villa San Giacomo, Via Santa Croce 16, Positano SA, Italy\nEND:VEVENT\nEND:VCALENDAR';var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.download='wedding.ics';a.click()};
-</script></body></html>
+</script><script src="nasheed.js"></script>
+</body></html>

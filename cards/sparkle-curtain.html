@@ -120,5 +120,6 @@ let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(x){}
 for(const b of['ics1','ics2'])$(b).onclick=async()=>{try{await dl.save({filename:'wedding.ics',data:new Blob([ics],{type:'text/calendar'})})}catch(x){}};
 }
 </script>
+<script src="nasheed.js"></script>
 </body>
 </html>

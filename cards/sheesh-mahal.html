@@ -88,7 +88,7 @@ html.ur h2{font-size:clamp(32px,9.500cqw,44px);line-height:1.9}html.ur .sm{lette
 #mono{font:400 clamp(28px,8vw,40px)/1 var(--script);position:absolute;inset:0;display:grid;place-items:center;filter:drop-shadow(0 2px 3px #000)}
 </style>
 <div id="ld" role="status" aria-live="polite"><b class="gd" data-t="mono"></b><i><s id="lb"></s></i><p>Preparing your invitation…</p></div>
-<div id="pt"></div><audio id="mu" src="music.mp3" loop preload="none"></audio><button id="mb" hidden aria-label="Mute music">♪</button>
+<div id="pt"></div><audio id="mu" src="nasheed.m4a" loop preload="none"></audio><button id="mb" hidden aria-label="Mute music">♪</button>
 <style>
 #gate{position:fixed;z-index:9;top:0;bottom:0;left:50%;width:min(100%,520px);margin-left:max(-50%,-260px);padding:0;perspective:1400px;overflow:hidden;background:#04140d;transition:visibility 0s 3s}
 #gate i{position:absolute;top:0;bottom:0;width:50%;background-size:auto 100%;background-repeat:no-repeat;transition:transform 2.8s cubic-bezier(.6,0,.25,1),filter 2.8s;backface-visibility:hidden}
@@ -370,7 +370,7 @@ const gate=el('gate'),root=document.documentElement;gate.classList.add('vis');
 {const U2=[...el('pics').textContent.matchAll(/url\((data:[^)]+)\)/g)].map(m=>m[1]);let k=0;const step=()=>{k++;el('lb').style.width=(k/U2.length*100).toFixed(0)+'%'};
 Promise.all(U2.map(u=>new Promise(res=>{const i=new Image();i.onload=i.onerror=()=>{step();res()};i.src=u}))).then(()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,2500))])).then(()=>setTimeout(()=>el('ld').classList.add('done'),400));setTimeout(()=>el('ld').classList.add('done'),12000)}root.classList.add('shut');scrollTo(0,0);
 const petals=()=>{return;el('pt').innerHTML=Array.from({length:26},()=>`<i style="--x:${R(0,98).toFixed(0)}%;--s:${R(10,20).toFixed(0)}px;--t:${R(5,9).toFixed(1)}s;--d:${R(.2,2.500).toFixed(1)}s;--w:${R(-60,60).toFixed(0)}px"></i>`).join('');setTimeout(()=>el('pt').innerHTML='',12500)};
-const mu=el('mu'),mb=el('mb');mb.onclick=()=>{if(mu.paused){mu.play().catch(()=>{});mb.textContent='♪';mb.setAttribute('aria-label','Mute music')}else{mu.pause();mb.textContent='✕';mb.setAttribute('aria-label','Play music')}};
+const mu=el('mu'),mb=el('mb');let was=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=!mu.paused;mu.pause()}else if(was)mu.play().catch(()=>{})});mb.onclick=()=>{if(mu.paused){mu.play().catch(()=>{});mb.textContent='♪';mb.setAttribute('aria-label','Mute music')}else{mu.pause();mb.textContent='✕';mb.setAttribute('aria-label','Play music')}};
 gate.onclick=()=>{vib();petals();mu.volume=.55;mu.play().then(()=>mb.hidden=false).catch(()=>{});gate.classList.add('go');root.classList.remove('shut');open=true;setTimeout(watch,calm?0:900)};
 const hint=t=>{const h=el('hint');h.firstChild.nodeValue=tx(t);OR.set(h.firstChild,t)};
 $$('#fam .ln').forEach(b=>b.onclick=()=>{vib();b.classList.add('on');if($$('#fam .ln.on').length==2)el('fam').classList.add('lit')});
