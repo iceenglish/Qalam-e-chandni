@@ -170,11 +170,9 @@ select,input[type=text],input[type=number]{width:100%;min-height:54px;padding:10
 .pack>.btn{align-self:flex-start;margin-top:auto}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 :is(.p-silver,.p-gold) .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
-.p-platinum .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
-.p-royal .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-.p-silver ul,.p-gold ul,.p-royal ul,.p-platinum ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-@media (min-width:1021px){.special{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.special ul{grid-template-columns:1fr 1fr}
-.p-platinum{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:40px}.p-platinum .phead{grid-column:1/-1}.p-platinum .cards{grid-row:2/4}.p-platinum ul{margin-top:0;align-content:center;grid-template-columns:1fr}}
+.p-platinum .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+.p-silver ul,.p-gold ul,.p-platinum ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+@media (min-width:1021px){.special{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.special ul{grid-template-columns:1fr 1fr}}
 .info{display:flex;flex-direction:column;align-items:flex-start}
 .pack p{color:var(--muted);margin-top:6px}
 .pack h3{font-size:1.9rem}
@@ -240,11 +238,11 @@ select,input[type=text],input[type=number]{width:100%;min-height:54px;padding:10
 .fan img:nth-child(1){left:0;transform:rotate(-8deg)}
 .fan img:nth-child(3){right:0;transform:rotate(8deg)}
 .fan img:nth-child(2){left:25%;top:2%;width:50%;z-index:1}
-@media (max-width:1020px){.packs{grid-template-columns:minmax(0,1fr)}.p-royal .cards{grid-template-columns:repeat(4,minmax(0,1fr))}.special{grid-template-columns:1fr}.special ul{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.special ul{grid-template-columns:1fr}.special .actions,.special .btn{width:100%}.pack .p-royal,.p-royal .cards{grid-template-columns:1fr 1fr}.cards{gap:20px 14px}.tap{bottom:10px;padding:5px 12px}}
+@media (max-width:1020px){.packs{grid-template-columns:minmax(0,1fr)}.special{grid-template-columns:1fr}.special ul{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.special ul{grid-template-columns:1fr}.special .actions,.special .btn{width:100%}.cards{gap:20px 14px}.tap{bottom:10px;padding:5px 12px}}
 
 
-@media (max-width:620px){.p-platinum .cards{grid-template-columns:1fr 1fr;gap:22px 14px}:is(.p-silver,.p-gold) .cards{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:148px;gap:20px 14px}}
+@media (max-width:620px){.p-platinum .cards{grid-template-columns:1fr 1fr;gap:22px 14px}.p-platinum .one:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 7px);justify-self:center}:is(.p-silver,.p-gold) .cards{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:148px;gap:20px 14px}}
 /* Why us */
 .why{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px)}
 .why{align-items:center}
@@ -471,105 +469,91 @@ footer a{padding-block:6px}
       </article>
       <article class="pack p-gold best">
         <div class="phead">
-          <div><span class="badge">Most popular</span><h3>Gold pack</h3><p>Five slides, music and RSVP. Every design moves differently as you swipe.</p></div>
-          <p class="cost">₹399</p>
+          <div><span class="badge">Most popular</span><h3>Gold pack</h3><p>Music, RSVP and a countdown. Every design opens and moves in its own way.</p></div>
+          <p class="cost">₹499</p>
         </div>
         <div class="cards samples" >
           <div class="one">
-            <button class="shot" type="button" data-card="shaadi-ki-gaadi" data-name="The Wedding Car" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View The Wedding Car demo"><img src="cards/img/shaadi-ki-gaadi-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="shaadi-ki-gaadi" data-name="The Wedding Car" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View The Wedding Car demo"><img src="cards/img/shaadi-ki-gaadi-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>The Wedding Car</h4>
             <p>Swipe and the car drives on</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="subah-se-shaam" data-name="Dawn to Dusk" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View the Dawn to Dusk demo"><img src="cards/img/subah-se-shaam-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="subah-se-shaam" data-name="Dawn to Dusk" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Dawn to Dusk demo"><img src="cards/img/subah-se-shaam-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Dawn to Dusk</h4>
             <p>From sunrise to moonrise</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="dastaan-ki-kitaab" data-name="The Storybook" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View The Storybook demo"><img src="cards/img/dastaan-ki-kitaab-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="dastaan-ki-kitaab" data-name="The Storybook" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View The Storybook demo"><img src="cards/img/dastaan-ki-kitaab-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>The Storybook</h4>
             <p>The pages turn like a real book</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="phoolon-ki-bel" data-name="The Flowering Vine" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View The Flowering Vine demo"><img src="cards/img/phoolon-ki-bel-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="phoolon-ki-bel" data-name="The Flowering Vine" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View The Flowering Vine demo"><img src="cards/img/phoolon-ki-bel-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>The Flowering Vine</h4>
             <p>The vine climbs as you swipe</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="kashmir-ki-wadi" data-name="Valley of Kashmir" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View the Valley of Kashmir demo"><img src="cards/img/kashmir-ki-wadi-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="kashmir-ki-wadi" data-name="Valley of Kashmir" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Valley of Kashmir demo"><img src="cards/img/kashmir-ki-wadi-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Valley of Kashmir</h4>
             <p>A shikara on Dal Lake</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="taaron-ka-naqsha" data-name="Map of Stars" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View the Map of Stars demo"><img src="cards/img/taaron-ka-naqsha-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="taaron-ka-naqsha" data-name="Map of Stars" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Map of Stars demo"><img src="cards/img/taaron-ka-naqsha-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Map of Stars</h4>
             <p>Stars join up into pictures</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="dar-ba-dar" data-name="Door Within a Door" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View the Door Within a Door demo"><img src="cards/img/dar-ba-dar-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="dar-ba-dar" data-name="Door Within a Door" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Door Within a Door demo"><img src="cards/img/dar-ba-dar-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Door Within a Door</h4>
             <p>One arch opens into the next</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="mehndi-ka-chakkar" data-name="The Henna Wheel" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View The Henna Wheel demo"><img src="cards/img/mehndi-ka-chakkar-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="mehndi-ka-chakkar" data-name="The Henna Wheel" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View The Henna Wheel demo"><img src="cards/img/mehndi-ka-chakkar-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>The Henna Wheel</h4>
             <p>A wheel of henna turns</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="basant-ki-patang" data-name="Spring Kites" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View the Spring Kites demo"><img src="cards/img/basant-ki-patang-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="basant-ki-patang" data-name="Spring Kites" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Spring Kites demo"><img src="cards/img/basant-ki-patang-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Spring Kites</h4>
             <p>A kite flies over the city</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="purane-postcards" data-name="Vintage Postcards" data-plan="Gold Pack (Premium)" data-cost="399" aria-label="View the Vintage Postcards demo"><img src="cards/img/purane-postcards-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="purane-postcards" data-name="Vintage Postcards" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Vintage Postcards demo"><img src="cards/img/purane-postcards-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Vintage Postcards</h4>
             <p>Slide the postcards away one by one</p>
           </div>
-        </div>
-        <ul>
-            <li>Multi-slide animated invitation</li>
-            <li>Background nasheed or soft instrumental music</li>
-            <li>Venue link on Google Maps</li>
-            <li>WhatsApp RSVP button</li>
-            <li>2 free revisions</li>
-          </ul>
-        <a class="btn btn-gold" data-pack="Gold Pack (Premium)" data-price="399" href="https://wa.me/917078662106" target="_blank" rel="noopener">Choose Gold</a>
-      </article>
-      <article class="pack p-royal">
-        <div class="phead">
-          <div><h3>Royal pack</h3><p>A royal theme with all your functions.</p></div>
-          <p class="cost">₹699</p>
-        </div>
-        <div class="cards">
           <div class="one">
-            <button class="shot" type="button" data-card="peach-sunset" data-name="Peach Sunset" data-plan="Royal Pack (Luxury)" data-cost="699" aria-label="View the Peach Sunset demo"><img src="cards/img/peach-sunset-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="peach-sunset" data-name="Peach Sunset" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Peach Sunset demo"><img src="cards/img/peach-sunset-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Peach Sunset</h4>
             <p>An envelope, lanterns and five functions</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="sage-garden" data-name="Sage Garden" data-plan="Royal Pack (Luxury)" data-cost="699" aria-label="View the Sage Garden demo"><img src="cards/img/sage-garden-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="sage-garden" data-name="Sage Garden" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Sage Garden demo"><img src="cards/img/sage-garden-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Sage Garden</h4>
             <p>Green vines, curtains and the full programme</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="rose-arch" data-name="Rose Arch" data-plan="Royal Pack (Luxury)" data-cost="699" aria-label="View the Rose Arch demo"><img src="cards/img/rose-arch-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="rose-arch" data-name="Rose Arch" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Rose Arch demo"><img src="cards/img/rose-arch-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Rose Arch</h4>
             <p>Photos and a scroll tied with a cord</p>
           </div>
           <div class="one">
-            <button class="shot" type="button" data-card="navy-gold" data-name="Navy and Gold" data-plan="Royal Pack (Luxury)" data-cost="699" aria-label="View the Navy and Gold demo"><img src="cards/img/navy-gold-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <button class="shot" type="button" data-card="navy-gold" data-name="Navy and Gold" data-plan="Gold Pack (Premium)" data-cost="499" aria-label="View the Navy and Gold demo"><img src="cards/img/navy-gold-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Navy and Gold</h4>
             <p>Scratch to reveal the date</p>
           </div>
         </div>
         <ul>
-            <li>Custom royal theme: Mughal, floral or Islamic</li>
-            <li>Live wedding countdown</li>
+            <li>Multi-slide animated invitation</li>
+            <li>Background nasheed or soft instrumental music</li>
             <li>Slides for Nikah, Walima, Mehendi and Haldi</li>
+            <li>Live wedding countdown</li>
             <li>Save-to-calendar and Google Maps links</li>
-            <li>Priority fast delivery</li>
+            <li>WhatsApp RSVP button</li>
+            <li>2 free revisions</li>
           </ul>
-        <a class="btn btn-line" data-pack="Royal Pack (Luxury)" data-price="699" href="https://wa.me/917078662106" target="_blank" rel="noopener">Choose Royal</a>
+        <a class="btn btn-gold" data-pack="Gold Pack (Premium)" data-price="499" href="https://wa.me/917078662106" target="_blank" rel="noopener">Choose Gold</a>
       </article>
       <article class="pack p-platinum">
         <div class="phead">
@@ -577,6 +561,11 @@ footer a{padding-block:6px}
           <p class="cost">₹999</p>
         </div>
         <div class="cards">
+          <div class="one">
+            <button class="shot" type="button" data-card="sheesh-ruby" data-name="Sheesh Mahal Ruby" data-plan="Platinum Pack (Signature)" data-cost="999" aria-label="View the Sheesh Mahal Ruby demo"><img src="cards/img/sheesh-ruby-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
+            <h4>Sheesh Mahal Ruby</h4>
+            <p>A lamp lights the mirrors, and a letter rises from a 3D box</p>
+          </div>
           <div class="one">
             <button class="shot" type="button" data-card="noor" data-name="Noor" data-plan="Platinum Pack (Signature)" data-cost="999" aria-label="View the Noor demo"><img src="cards/img/noor-3.webp" width="390" height="694" alt="" loading="lazy"><span class="tap" aria-hidden="true">View demo</span></button>
             <h4>Noor</h4>
@@ -609,12 +598,13 @@ footer a{padding-block:6px}
           </div>
         </div>
         <ul>
-            <li>Everything in the Royal pack</li>
+            <li>Everything in the Gold pack</li>
+            <li>Custom royal theme: Mughal, floral or Islamic</li>
             <li>With the couple's photos</li>
             <li>English, Urdu and Hindi: guests choose their language</li>
             <li>A personal link for every guest</li>
-            <li>WhatsApp RSVP button</li>
             <li>3 free revisions</li>
+            <li>Priority fast delivery</li>
           </ul>
         <a class="btn btn-line" data-pack="Platinum Pack (Signature)" data-price="999" href="https://wa.me/917078662106" target="_blank" rel="noopener">Choose Platinum</a>
       </article>
