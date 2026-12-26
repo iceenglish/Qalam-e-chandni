@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pearl Clasp invitation</title>
+<style>
+@font-face{font-family:"Invite Serif";src:url(a/90e1d1730586.woff);font-display:swap}
+@font-face{font-family:"Invite Sans";font-weight:100 900;src:url(a/f8e8ba2f6b2a.woff);font-display:swap}
+@font-face{font-family:"Imperial Script";src:url(a/d268b86a10c1.woff);font-display:swap}
+:root{color-scheme:light;--ink:#4a1029;--olive:#4b0f2b;--cream:#fbead2;--soft:#e8c9b4;--gold:#d9ac68}
+*{box-sizing:border-box;min-width:0}
+html{background:#2a0817}
+body{margin:0;color:var(--ink);font:500 16px/1.6 "Invite Sans",system-ui,sans-serif;text-align:center;overflow-x:clip}
+body.shut{overflow:hidden;height:100svh}
+h1,h2,h3,p{margin:0;font-weight:inherit;text-wrap:balance}
+h1,h2,h3,.d{font-family:"Invite Serif","Didot","Bodoni MT",Georgia,serif;font-weight:400;line-height:1.06}
+h2,.v,#names h1{font-family:"Imperial Script","Pinyon Script",cursive;line-height:1.12}h2{font-size:66px}h3{font-size:32px}
+#w{position:relative;width:min(100%,480px);margin:auto;overflow:clip;background:url(a/85a6270f0243.webp) 50% 0/100% auto;container-type:inline-size}
+section{position:relative;padding:64px 30px}
+.dark{background:radial-gradient(120% 70% at 50% 30%,#6d1a42,#4b0f2b 60%,#390a20);color:var(--cream)}
+.gap{margin-top:14px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:24px;background:linear-gradient(#f4d9a6,#d7a65f);color:#3a0c20;font-weight:600;text-decoration:none}.btn:hover{filter:brightness(1.07)}
+.row{display:grid;gap:12px;justify-content:center;margin-top:26px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sprig{display:block;width:150px;height:30px;margin:0 auto}
+#gate{position:fixed;z-index:10;top:0;left:50%;width:min(100%,480px);height:100svh;transform:translateX(-50%);overflow:hidden;background:none;border:0;padding:0;cursor:pointer;color:#4a1029;font:600 16px/1.35 "Invite Sans",sans-serif;-webkit-tap-highlight-color:transparent}
+#gate canvas{position:absolute;inset:0;width:100%;height:100%}
+#hint{position:absolute;left:50%;top:64%;transform:translateX(-50%);background:#fff6e6;padding:10px 24px;border-radius:26px;box-shadow:0 0 0 1px #d9ac68,0 5px 16px #6b3a2a44;white-space:nowrap}
+.pl{position:absolute;pointer-events:none}
+#snd{position:fixed;z-index:12;top:12px;right:max(12px,calc(50vw - 228px));width:46px;height:46px;border-radius:50%;border:1px solid #fbead288;background:#4b0f2bcc;color:var(--cream);padding:0;display:grid;place-items:center;cursor:pointer}
+#snd[hidden]{display:none}#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="shut">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="spr" viewBox="0 0 150 30"><g fill="currentColor"><path d="M75 5l2.900 6.900 6.900-2.900-2.900 6.900L89 19l-7.100 3 2.900 6.900-6.900-2.900L75 33l-2.900-7-6.900 2.900 2.900-6.900L61 19l7.100-3-2.900-6.900 6.900 2.900z" transform="translate(0 -4)"/><g id="hs"><path d="M92 15.500h44" stroke="currentColor" stroke-width="1.200"/><path d="M99 15c3-7 9-8 13-7-1 5-6 8-13 7zM99 16c3 7 9 8 13 7-1-5-6-8-13-7zM115 15c3-6 8-7 11-6-1 4-5 7-11 6zM115 16c3 6 8 7 11 6-1-4-5-7-11-6z"/><circle cx="140" cy="15.500" r="2.500"/></g><use href="#hs" transform="matrix(-1 0 0 1 150 0)"/></g></symbol>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#5b2a22"/><stop offset="1" stop-color="#3a3516"/></linearGradient></defs></svg>
+
+<main id="w">
+<style>
+#hero{height:100svh;min-height:560px;padding:0;overflow:hidden;color:var(--cream);background:radial-gradient(75% 48% at 50% 44%,#8c2a57,#5a1335 55%,#2f0819);border-radius:0 0 50% 50%/0 0 58px 58px}
+#hero::before{content:"";position:absolute;inset:0;opacity:.10;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23f4d9a6'%3E%3Cpath d='M19 19h26v26H19zM32 13.600 50.400 32 32 50.400 13.600 32zM0 32h13.600M50.400 32H64M32 0v13.600M32 50.400V64'/%3E%3C/svg%3E")}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hero img{position:absolute;pointer-events:none;bottom:-3%;width:46%;max-height:38svh;object-fit:contain}
+#fr{right:-5%;object-position:100% 100%;transform-origin:100% 100%}#fl{left:-5%;object-position:100% 100%;transform-origin:50% 100%}
+#names{position:absolute;left:16%;right:16%;top:27%;bottom:25%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-shadow:0 1px 14px #2f0819}
+#names h1{font-size:min(23cqw,110px);line-height:1;padding:0 .12em}#names i{font:normal 38px/1.050 "Imperial Script",cursive;color:#f4d9a6}
+#down{position:absolute;left:0;right:0;bottom:calc(5% + 14px);font-size:15px}#down svg{display:block;margin:4px auto 0}
+</style>
+<section id="hero"><canvas id="hc"></canvas>
+ <div id="names"><p data-h=".1" style="margin-bottom:14px">Nikah invitation</p><h1 data-h=".25" data-c="groom"></h1><i data-h=".45">&amp;</i><h1 data-h=".6" data-c="bride"></h1><p data-h=".95" style="margin-top:20px" data-c="dmy"></p></div>
+ <img id="fl" src="a/f836bf428e24.webp" alt=""><img id="fr" src="a/f836bf428e24.webp" alt="">
+ <p id="down" data-h="1.300">Scroll down<svg width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.600"/></svg></p>
+</section>
+
+<style>.bis{width:min(84%,300px);height:auto;display:block;margin:0 auto 12px}#inv{padding-top:72px}#inv .pr{font-size:27px;margin-top:18px}#inv .nm{font-size:84px;margin-top:12px}#inv h2{font-size:52px}</style>
+<section id="inv">
+ <div data-r><svg class="bis" role="img" aria-label="Bismillah ir-Rahman ir-Raheem" xmlns="http://www.w3.org/2000/svg" viewBox="2 -2014 6315 2342"><path transform="scale(1 -1)" fill="#4a1029" d="M4231 1985Q4262 1928 4276 1862Q4291 1797 4324 1740Q4332 1715 4311 1715Q4298 1715 4290 1724Q4282 1733 4273 1736L4277 1597Q4292 1612 4302 1640Q4311 1667 4324 1690H4336Q4336 1645 4311 1610Q4286 1575 4277 1534L4345 569V560Q4366 566 4382 590Q4399 614 4412 636Q4450 794 4456 969Q4463 1144 4543 1289Q4552 1301 4556 1316Q4561 1332 4581 1332Q4610 1341 4610 1306Q4633 1231 4626 1148Q4620 1064 4617 984Q4614 904 4631 834Q4648 763 4720 716Q4809 678 4892 754Q4952 802 4944 876Q4937 949 4943 1016Q4930 1097 4918 1181Q4906 1265 4884 1344Q4892 1386 4901 1407Q4860 1376 4821 1416Q4795 1447 4798 1495Q4800 1543 4791 1584Q4784 1626 4804 1652Q4810 1652 4821 1618Q4827 1576 4822 1532Q4816 1488 4855 1466Q4930 1454 4903 1513Q4876 1572 4892 1614Q4914 1696 4890 1781Q4867 1866 4829 1938Q4825 1956 4846 1997H4855Q4905 1925 4927 1824Q4949 1724 4918 1639Q4933 1597 4930 1557Q4926 1517 4964 1496Q4991 1496 4998 1517Q4991 1551 4982 1596Q4972 1640 4998 1669Q5010 1612 5024 1544Q5038 1477 4981 1433Q4975 1436 4968 1432Q4962 1429 4956 1429Q4990 1312 5000 1176Q5009 1040 5032 914Q5042 853 5099 805Q5173 756 5242 818Q5220 931 5185 1049Q5150 1167 5141 1294Q5112 1338 5132 1381Q5153 1424 5166 1462H5179Q5197 1414 5219 1368Q5241 1321 5263 1277Q5251 1264 5225 1281Q5234 1142 5293 993Q5352 844 5255 712Q5216 648 5120 641Q5051 653 5015 716L4981 796Q4962 751 4945 700Q4928 649 4884 611Q4791 533 4690 577Q4557 665 4566 828Q4576 992 4564 1138Q4535 1102 4522 1053Q4510 1004 4501 957Q4472 820 4472 664Q4473 508 4353 417H4345Q4332 375 4322 332Q4313 290 4298 253Q4313 271 4340 302Q4366 334 4395 350Q4398 302 4360 268Q4323 235 4311 194Q4279 131 4259 60Q4239 -12 4265 -87Q4292 -145 4345 -172Q4486 -200 4574 -73Q4662 54 4770 131Q4845 197 4930 250Q5014 304 5116 270Q5119 294 5118 324Q5117 354 5120 379Q5138 442 5157 508Q5176 574 5242 603Q5270 615 5304 616Q5338 616 5360 594Q5394 567 5398 518Q5403 468 5408 421Q5412 374 5432 340Q5451 307 5516 312Q5582 315 5632 374Q5681 432 5723 489Q5732 489 5739 492Q5746 496 5752 493Q5764 461 5746 426Q5729 391 5765 367Q5805 333 5853 346Q5907 370 5940 428Q5972 485 6013 527Q6039 539 6039 501Q6026 459 6039 447Q6082 401 6131 417Q6165 428 6199 464Q6136 574 6038 654Q5940 735 5862 830Q5811 881 5786 944Q5760 1008 5710 1062Q5699 1120 5731 1197L5752 1201Q5793 1159 5828 1111Q5863 1063 5908 1028Q5922 999 5900 999L5879 1003Q5873 993 5891 965Q5976 866 6078 783Q6179 700 6245 590Q6260 536 6255 486Q6250 437 6241 383Q6206 332 6158 295Q6111 258 6051 274Q6010 294 5984 362Q5945 311 5902 248Q5858 186 5786 202Q5745 207 5714 261Q5705 276 5705 295Q5705 314 5702 333Q5660 279 5600 213Q5539 147 5457 173Q5381 194 5369 265Q5343 313 5354 378Q5365 442 5305 468Q5267 483 5237 465Q5207 447 5179 426Q5169 397 5179 371Q5189 345 5196 320L5293 118Q5283 83 5280 48Q5276 14 5255 -7H5246Q5205 48 5148 96Q5091 145 5019 139Q4845 107 4728 -48Q4611 -202 4463 -294Q4427 -315 4386 -306Q4344 -298 4307 -286Q4234 -235 4222 -141Q4210 -47 4222 34Q4231 91 4254 144Q4276 198 4298 249L4281 236Q4278 280 4279 330Q4280 381 4277 426Q4179 492 4132 596Q4085 699 4067 813Q4057 864 4060 919Q4063 974 4067 1028Q4078 1039 4083 1037L4096 1016Q4096 886 4130 766Q4163 647 4265 569Q4255 780 4238 1001Q4221 1222 4206 1441Q4202 1441 4199 1439Q4196 1437 4193 1437Q4186 1452 4196 1461Q4206 1470 4206 1483Q4193 1578 4198 1680Q4203 1783 4172 1875Q4184 1903 4194 1932Q4204 1960 4227 1989ZM5310 1972Q5303 1959 5306 1940Q5309 1922 5297 1913Q5284 1913 5274 1924Q5264 1936 5255 1943L5246 1934Q5230 1877 5241 1809Q5252 1741 5234 1694Q5195 1735 5170 1804Q5146 1872 5074 1875Q5054 1890 5060 1915Q5066 1940 5069 1960Q5091 1994 5110 1961Q5128 1928 5154 1922Q5169 1896 5183 1870Q5197 1845 5213 1820Q5216 1871 5219 1922Q5222 1973 5251 2014Q5294 2014 5310 1972ZM560 1799Q592 1748 628 1700Q664 1652 700 1601Q718 1649 726 1702Q734 1756 775 1791Q800 1803 813 1778Q826 1754 839 1745Q839 1703 822 1686Q813 1682 788 1711L780 1698L763 1711Q734 1666 732 1612Q731 1559 716 1509L708 1504Q669 1545 638 1590Q607 1636 573 1681L565 1660Q539 1701 484 1717Q429 1733 455 1799Q455 1868 498 1846Q541 1824 560 1799ZM5440 2014Q5465 1932 5492 1856Q5518 1780 5537 1698Q5531 1685 5520 1691Q5509 1697 5503 1694L5499 1702L5487 1690Q5505 1465 5539 1252Q5573 1038 5609 830Q5624 738 5620 642Q5615 547 5571 472Q5571 469 5564 467Q5558 465 5558 468Q5573 645 5532 808Q5492 970 5474 1138Q5435 1324 5426 1520Q5417 1715 5385 1905Q5394 1929 5405 1959Q5416 1989 5432 2014ZM1188 1652Q1311 1689 1432 1742Q1554 1795 1677 1833Q1686 1817 1674 1802Q1663 1788 1660 1770Q1546 1725 1430 1679Q1314 1633 1197 1589Q1187 1576 1184 1556Q1180 1535 1171 1517Q1159 1526 1164 1544Q1168 1563 1159 1576Q1023 1519 890 1467Q758 1415 632 1340Q670 1301 717 1278Q764 1254 809 1226Q819 1206 801 1167L784 1159Q733 1190 680 1218Q627 1246 586 1294Q572 1344 607 1386Q651 1424 702 1443Q754 1462 805 1488L1150 1631Q1141 1684 1108 1724Q1074 1764 1037 1799Q1033 1818 1040 1834Q1046 1850 1049 1863Q1167 1799 1188 1652ZM3890 1955Q3921 1886 3934 1808Q3947 1729 3982 1660Q3987 1638 3961 1627Q3948 1620 3932 1647Q3916 1674 3919 1627Q3919 1563 3927 1538Q3936 1550 3942 1565Q3948 1580 3961 1593L3974 1584Q3974 1556 3956 1532Q3939 1507 3927 1479Q3943 1239 3968 1004Q3994 768 4020 531Q4014 442 3989 360Q3964 278 3898 228Q3778 195 3650 174Q3523 153 3422 72Q3333 6 3254 -78Q3175 -163 3106 -252Q3029 -334 2925 -302Q2874 -280 2854 -230Q2834 -179 2828 -125Q2815 54 2908 190Q3001 327 3093 464Q2906 416 2732 335Q2558 254 2423 93Q2315 -10 2222 -154Q2128 -297 1964 -269Q1925 -259 1898 -224Q1870 -189 1858 -155Q1826 34 1902 192Q1978 350 2086 493L2124 560Q2117 652 2118 746Q2118 840 2103 923Q1982 892 1905 851Q1949 535 1766 299Q1753 257 1732 206Q1710 155 1749 114Q1774 85 1783 122Q1783 149 1799 139Q1802 110 1798 80Q1795 49 1770 34Q1730 27 1707 76Q1687 129 1702 182Q1716 236 1732 287Q1549 201 1343 159Q1137 117 999 -75Q929 -153 860 -254Q790 -354 670 -319Q628 -310 603 -269Q578 -228 569 -184Q556 -46 596 80Q637 205 704 316Q735 357 764 400Q792 444 830 476Q861 447 893 416Q925 386 961 371Q982 386 993 423Q1004 460 1032 438L1121 371L1058 253Q1032 259 1006 283Q981 307 957 320Q931 307 923 270Q915 234 881 253Q810 299 780 346Q648 175 607 -16Q594 -93 649 -155Q674 -176 702 -180Q730 -184 759 -184Q888 -121 966 12Q1045 145 1171 215Q1303 309 1464 334Q1625 358 1761 434Q1853 468 1838 561Q1823 654 1833 733Q1830 752 1830 773Q1831 794 1825 813Q1711 788 1584 722Q1457 656 1340 754Q1286 805 1268 869Q1249 933 1243 1003Q1236 1035 1205 1045Q1167 1045 1139 1021Q1111 997 1096 969Q1102 864 1154 779Q1205 694 1243 603Q1237 567 1234 532Q1230 497 1205 472Q1173 500 1152 540Q1130 579 1096 611Q990 721 868 687Q760 655 678 564Q596 472 514 388Q425 292 333 186Q241 80 105 131Q36 181 14 272Q-7 362 8 451Q40 593 122 718Q205 842 316 931Q325 934 324 922Q323 909 320 906Q244 811 168 711Q92 611 55 497Q39 452 43 396Q47 341 76 303Q107 265 152 256Q198 248 240 261Q354 321 438 440Q521 558 619 653Q704 741 810 802Q917 863 1037 822Q1040 919 1068 1028Q1095 1136 1197 1184Q1212 1193 1228 1185Q1244 1177 1260 1171Q1291 1143 1290 1096Q1289 1049 1302 1011Q1311 960 1348 912Q1386 863 1437 851Q1541 832 1634 868Q1727 905 1816 944L1808 1058Q1738 1073 1670 1100Q1601 1126 1525 1129Q1522 1100 1514 1066Q1505 1031 1521 1003Q1537 978 1559 986Q1568 1007 1572 1007H1584Q1578 981 1580 954Q1583 926 1555 914Q1515 907 1500 952Q1484 993 1491 1036Q1498 1079 1504 1121Q1479 1127 1456 1114Q1433 1100 1412 1100Q1402 1134 1414 1170Q1427 1207 1437 1239Q1525 1296 1620 1262Q1715 1228 1804 1209Q1807 1231 1804 1256Q1800 1280 1804 1302L1783 1306Q1775 1317 1804 1344Q1788 1439 1797 1540Q1806 1640 1778 1732Q1789 1794 1837 1858H1846Q1877 1776 1895 1692Q1913 1607 1938 1525Q1942 1514 1934 1504Q1953 1504 1953 1490Q1953 1475 1947 1466Q1940 1438 1917 1414Q1894 1391 1875 1370L1879 1193Q1978 1155 2094 1142V1235L2056 1214Q2053 1235 2070 1250Q2088 1266 2094 1285Q2087 1451 2107 1601L2094 1715Q2106 1743 2116 1773Q2127 1803 2149 1829L2158 1825Q2179 1749 2200 1670Q2221 1590 2221 1509Q2204 1500 2195 1500Q2187 1517 2183 1517L2179 1403Q2194 1409 2202 1434Q2210 1460 2229 1454Q2223 1425 2207 1398Q2191 1372 2179 1344L2187 1138Q2250 1118 2322 1116Q2394 1115 2461 1100Q2447 1027 2415 969Q2319 974 2195 961Q2183 748 2203 524Q2223 301 2132 118Q2120 106 2115 110Q2109 147 2118 186Q2128 224 2128 265Q2128 319 2128 368Q2127 417 2124 468Q2041 366 1976 258Q1910 151 1892 25Q1892 -88 1972 -125Q2123 -153 2212 -15Q2300 123 2402 215Q2534 373 2696 451Q2859 529 3030 586Q2973 643 2912 712Q2850 782 2882 881Q2889 967 2975 999Q3164 1049 3353 1016Q3542 983 3725 948Q3763 930 3767 910Q3748 865 3738 817Q3727 769 3683 737Q3588 677 3485 628Q3382 580 3274 539Q3271 527 3282 516Q3293 505 3300 493Q3306 436 3304 374Q3301 312 3257 278Q3237 266 3198 287Q3169 318 3156 352Q3143 387 3131 426L3123 438Q3056 321 2962 212Q2867 102 2870 -45Q2875 -112 2933 -155Q3053 -205 3122 -92Q3192 20 3274 80Q3465 269 3700 324Q3766 343 3840 342Q3915 342 3957 409L3873 1214Q3873 1251 3871 1292Q3869 1334 3860 1370Q3844 1360 3828 1328Q3812 1297 3784 1306V1327L3860 1437Q3850 1538 3852 1644Q3853 1749 3835 1842L3877 1955ZM4661 1757Q4674 1692 4648 1660Q4642 1641 4622 1640Q4601 1638 4589 1648Q4553 1673 4538 1673Q4497 1631 4458 1580Q4419 1530 4366 1509L4353 1525L4488 1681Q4459 1703 4458 1734Q4458 1766 4458 1795Q4471 1839 4492 1879Q4492 1898 4492 1919Q4492 1940 4505 1960Q4574 1950 4608 1882Q4641 1814 4661 1757ZM4551 1825Q4539 1850 4509 1850Q4492 1833 4492 1770Q4502 1734 4526 1740Q4555 1785 4551 1825ZM4627 1698Q4619 1759 4593 1791L4572 1728Q4587 1728 4599 1713Q4611 1698 4627 1698ZM1639 1639Q1642 1579 1662 1512Q1683 1446 1627 1399Q1592 1385 1555 1416Q1542 1390 1520 1366Q1498 1343 1466 1340Q1426 1340 1412 1386Q1412 1437 1402 1490Q1391 1543 1420 1584Q1435 1587 1436 1574Q1438 1560 1441 1551Q1447 1515 1436 1470Q1426 1424 1471 1412Q1502 1405 1534 1445Q1534 1489 1526 1536Q1517 1584 1542 1622Q1564 1625 1557 1605Q1550 1585 1559 1576Q1562 1547 1565 1514Q1568 1482 1597 1466Q1597 1466 1627 1466Q1627 1507 1613 1558Q1599 1608 1631 1643ZM5339 1424Q5339 1396 5326 1378Q5323 1399 5320 1424Q5316 1449 5310 1475Q5313 1529 5261 1558Q5209 1586 5251 1643Q5307 1615 5322 1551Q5336 1487 5339 1424ZM1930 1492Q1904 1485 1900 1509Q1897 1533 1875 1530Q1866 1504 1874 1475Q1881 1446 1875 1424ZM1214 1420Q1207 1363 1160 1332Q1112 1300 1075 1268Q1042 1249 1010 1226Q977 1203 940 1209L952 1226Q996 1251 1040 1284Q1083 1316 1125 1348L1121 1353Q1041 1353 952 1332Q929 1337 952 1374Q974 1405 1008 1407Q1043 1409 1079 1416Q1107 1416 1144 1415Q1181 1414 1214 1420ZM4433 1193Q4424 1182 4420 1184Q4426 1238 4415 1296Q4404 1354 4370 1399Q4373 1411 4376 1432Q4378 1452 4391 1458Q4438 1413 4446 1334Q4455 1256 4433 1193ZM3708 1327Q3714 1273 3738 1211Q3763 1149 3713 1108Q3680 1090 3654 1104L3637 1121Q3621 1105 3610 1088Q3599 1072 3578 1066Q3528 1066 3510 1125Q3519 1166 3499 1214Q3479 1263 3527 1285Q3552 1247 3542 1193Q3531 1139 3595 1142Q3622 1163 3610 1194Q3597 1224 3603 1256Q3609 1265 3610 1278Q3612 1292 3628 1289Q3640 1270 3640 1244Q3640 1218 3649 1197Q3671 1153 3700 1167L3708 1176Q3699 1210 3687 1252Q3675 1295 3704 1327ZM927 1155Q927 1113 910 1065Q893 1017 944 999Q950 1005 952 1022Q953 1038 969 1032Q975 1013 969 990Q963 966 957 948Q950 921 910 931Q867 975 881 1032Q884 1067 892 1101Q901 1135 927 1155ZM4724 1268Q4843 1155 4829 969Q4820 944 4814 914Q4808 883 4783 868Q4814 931 4802 1006Q4790 1080 4762 1134Q4743 1168 4708 1198Q4672 1229 4707 1277ZM535 1007Q563 972 580 932Q597 893 619 855Q625 915 632 978Q638 1040 683 1079Q704 1076 722 1058Q741 1039 754 1024Q754 973 733 957Q717 966 702 986Q688 1007 670 1007Q648 947 651 878Q654 810 632 750Q628 746 619 746Q597 780 583 817Q569 854 548 889Q529 857 500 824Q472 792 434 792L421 809Q449 834 488 864Q526 893 514 944Q492 972 453 980Q414 989 405 1037Q405 1078 426 1112Q460 1100 484 1068Q509 1035 535 1007ZM5360 1260Q5357 1215 5338 1166Q5319 1117 5364 1083Q5389 1070 5389 1102Q5389 1134 5402 1100Q5399 1081 5399 1054Q5399 1028 5377 1016Q5361 1009 5342 1023Q5324 1037 5318 1053Q5305 1110 5319 1163Q5333 1216 5356 1264ZM2575 1079Q2587 1031 2555 980Q2523 929 2583 898Q2592 898 2596 908Q2600 919 2613 910Q2616 888 2613 864Q2610 840 2592 834Q2557 820 2528 868Q2502 990 2575 1079ZM1896 982 1964 1016 1892 1032ZM2735 1016Q2785 939 2806 840Q2827 741 2790 653Q2790 654 2781 645L2777 649Q2795 812 2710 952Q2710 1007 2735 1016ZM2330 872Q2333 824 2302 764Q2271 703 2335 666Q2362 653 2362 688Q2362 724 2381 687Q2374 661 2372 634Q2371 607 2343 598Q2302 583 2276 641Q2259 701 2274 762Q2290 824 2322 872ZM3620 826Q3496 841 3374 864Q3251 887 3131 881Q3083 871 3036 870Q2988 868 2954 843Q2995 763 3064 726Q3134 690 3194 636Q3301 680 3411 720Q3521 759 3620 826ZM341 780Q319 720 286 658Q253 596 282 527Q302 496 324 518Q330 530 334 553Q339 576 358 573Q364 547 358 524Q352 502 346 480Q313 431 278 447Q228 471 236 544Q245 613 264 676Q283 739 337 784ZM2027 796Q2021 748 1990 688Q1959 628 2023 590Q2044 584 2042 604Q2041 625 2061 619Q2061 594 2054 564Q2047 535 2023 523Q1997 513 1982 536Q1966 558 1960 577Q1945 702 2027 796ZM5415 893Q5415 858 5399 826Q5383 793 5402 759Q5423 730 5444 742Q5447 745 5450 754Q5452 763 5461 763Q5461 743 5458 716Q5456 688 5444 670Q5397 663 5381 708Q5351 807 5415 893ZM2655 662Q2648 626 2628 598Q2609 570 2600 535Q2527 564 2490 607Q2493 641 2509 672Q2525 703 2541 729ZM1745 683 1732 632Q1633 584 1536 534Q1438 484 1340 434Q1334 449 1342 467Q1349 485 1353 501Q1543 604 1740 687ZM3738 624Q3741 582 3716 550Q3690 519 3675 485Q3699 456 3734 457Q3768 458 3797 455Q3800 434 3759 405Q3740 392 3712 393Q3683 394 3662 400Q3621 434 3641 472Q3644 503 3666 528Q3687 553 3700 582Q3681 600 3659 587Q3637 574 3616 577Q3612 596 3621 610Q3630 624 3637 641Q3658 647 3693 658Q3728 668 3738 624ZM5912 704Q5905 672 5870 653Q5828 631 5792 599Q5755 567 5714 552L5706 560Q5730 582 5760 602Q5790 623 5815 649Q5790 652 5764 645Q5739 638 5714 632Q5732 701 5798 706Q5864 710 5912 704ZM4985 657Q4994 606 4972 540Q4950 474 5010 442Q5032 439 5033 462Q5034 485 5057 476Q5066 457 5058 436Q5051 415 5048 400Q5035 359 4985 379Q4947 404 4946 452Q4944 499 4947 544Q4956 572 4962 604Q4969 635 4985 657ZM4555 636Q4561 601 4544 559Q4526 517 4568 501Q4583 498 4584 516Q4586 534 4602 531Q4611 508 4604 486Q4596 465 4593 447Q4571 423 4534 438Q4502 485 4518 540Q4535 595 4551 636ZM3447 556Q3447 505 3421 456Q3395 406 3443 362Q3471 353 3476 390Q3481 428 3493 388Q3493 319 3447 291Q3428 284 3414 300Q3401 317 3392 333Q3379 396 3397 454Q3415 511 3447 556ZM2318 501Q2327 447 2302 397Q2276 347 2318 303Q2336 297 2340 335Q2343 373 2368 329Q2375 258 2330 236Q2318 216 2292 240Q2254 281 2266 339Q2279 397 2288 442Q2294 458 2300 475Q2305 492 2318 501ZM4812 472Q4827 396 4766 386Q4704 375 4673 337L4437 198Q4421 204 4424 224Q4426 244 4429 257L4450 274Q4541 315 4629 374Q4717 433 4812 472ZM4121 400Q4121 352 4098 298Q4074 243 4125 202Q4141 199 4144 236Q4147 272 4163 228Q4157 202 4157 172Q4157 141 4125 135Q4091 128 4075 173Q4051 291 4117 409ZM438 88Q430 51 451 25Q459 17 472 17Q481 23 481 39Q481 55 497 55Q512 35 506 11Q499 -13 493 -33Q478 -63 442 -50Q402 -26 409 42Q415 179 489 253Q489 208 465 170Q441 132 438 88ZM818 257Q811 194 772 129Q733 64 796 4Q826 -3 826 29Q826 46 834 55H847Q850 23 842 -12Q834 -46 809 -62Q765 -75 742 -24Q722 54 747 126Q772 197 813 257ZM3101 299Q3098 248 3078 189Q3059 130 3110 93Q3128 89 3130 107Q3131 125 3144 135Q3156 119 3148 94Q3139 68 3139 46Q3113 9 3080 29Q3052 54 3053 92Q3054 130 3051 169Q3060 203 3069 239Q3078 275 3097 308ZM2832 257 2815 202Q2755 154 2689 116Q2623 78 2566 34Q2550 49 2559 68Q2568 88 2575 101Q2635 145 2697 184Q2759 222 2819 270Q2832 281 2832 257ZM2035 236Q2041 188 2015 140Q1989 93 2040 59Q2052 49 2065 68Q2078 87 2082 59Q2075 40 2072 16Q2068 -8 2044 -12Q2025 -15 2008 2Q1992 18 1989 34Q1970 143 2031 244ZM4656 303Q4640 291 4635 266Q4630 241 4627 219Q4610 142 4665 118Q4686 111 4703 135Q4721 182 4711 206Q4707 208 4694 185Q4681 181 4661 202Q4641 224 4650 251Q4659 278 4656 303ZM4475 25Q4497 9 4510 40Q4524 70 4530 29Q4524 10 4521 -12Q4518 -35 4496 -41Q4483 -50 4472 -45Q4462 -40 4450 -37Q4418 6 4424 67Q4431 128 4450 173Q4459 141 4446 94Q4433 47 4475 25ZM6216 101Q6192 43 6144 -12Q6115 -3 6096 23Q6077 49 6056 72Q6066 127 6119 194Q6164 159 6216 101ZM5904 131Q5887 32 5828 0Q5789 25 5768 -25Q5746 -75 5702 -41Q5679 -19 5660 -6Q5641 8 5613 -7Q5559 -45 5501 -76Q5443 -107 5377 -92V-83Q5462 -77 5526 -11Q5589 55 5672 67Q5697 67 5712 38Q5727 9 5756 25Q5781 37 5780 68Q5779 99 5811 93Q5820 63 5836 63Q5864 69 5868 101Q5871 133 5900 139ZM5112 29Q5108 13 5102 -6Q5095 -25 5074 -28Q5017 -56 4960 -90Q4904 -125 4850 -151Q4837 -124 4859 -96Q4922 -64 4982 -26Q5041 13 5107 42ZM6317 17 6296 -33Q6220 -80 6140 -114Q6059 -149 5984 -197Q5972 -182 5984 -146L6005 -125Q6083 -90 6160 -51Q6236 -12 6313 21Z"/></svg></div><p data-r style="font-size:15px">In the name of Allah, the Most Gracious, the Most Merciful</p>
+ <p data-r class="d" style="font-size:27px;line-height:1.300;margin-top:40px">And We created you in pairs</p><p data-r style="font-size:15px;margin-top:6px">Surah An-Naba, 78:8</p>
+ <h2 data-r id="dear" style="margin-top:44px">Dear family and friends</h2>
+ <p data-r class="pr d" data-c="brideParents"></p>
+ <p data-r class="gap">invite you with love to the Nikah of their daughter</p>
+ <h3 data-r class="nm v" data-c="bride"></h3><p data-r>with</p><h3 data-r class="nm v" style="margin-top:2px" data-c="groom"></h3>
+ <p data-r class="gap">son of <span data-c="groomParents"></span></p>
+</section>
+
+<style>
+#pill{position:relative;width:min(84%,350px);margin:18px auto 40px;padding:96px 18px 70px;border-radius:min(42cqw,175px) min(42cqw,175px) 26px 26px;background:radial-gradient(90% 60% at 50% 34%,#7d2049,#4b0f2b 75%);color:var(--cream)}
+#pill .big{display:flex;justify-content:center;align-items:center;gap:16px;font-size:42px;line-height:1;margin-top:18px}#pill .big>:nth-child(2){font-size:104px;line-height:.9;color:#f8dfae}
+#pill .btn{min-height:46px;font-size:15px}
+</style>
+<div id="pill" data-pearl="arch"><svg data-r class="sprig"><use href="#spr"/></svg><p data-r class="gap" style="font-size:18px" data-c="wd"></p>
+ <div class="d big gap"><div data-r data-c="mon"></div><div data-r data-c="dd"></div><div data-r data-c="year"></div></div>
+ <p data-r class="gap" style="font-size:18px" data-c="time"></p>
+ <svg data-r class="sprig" style="margin:26px auto 22px"><use href="#spr"/></svg>
+ <h3 data-r class="v" style="font-size:44px" data-c="venue"></h3><p data-r class="gap" style="margin-top:8px" data-c="address"></p>
+ <div data-r class="row nofilm" style="margin-top:22px"><a class="btn" id="map" target="_blank" rel="noopener">Open in Maps</a><a class="btn" id="gc" target="_blank" rel="noopener">Add to calendar</a></div></div>
+
+<style>
+#fns{padding:50px 0 10px}#fns article{padding:0 30px;margin-top:58px}#fns .pics{position:relative;margin:0 auto;width:min(100%,350px)}
+.ph{position:relative;width:76%;aspect-ratio:.8}.ph .im{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 26px 26px/40% 40% 26px 26px;background:#d9c5a6}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.solo{margin:auto;width:80%}.ph.right{margin-left:24%}.ph.oval{position:absolute;bottom:-34px;right:0;width:43%;z-index:2}.right+.ph.oval{right:auto;left:0}.ph.oval .im{border-radius:50%}
+#fns h3{font:64px/1 "Imperial Script","Pinyon Script",cursive;margin-top:46px}#fns .solo+*{margin-top:0}#fns .t{font:25px/1.250 "Invite Serif",serif;color:#93591f;margin-top:4px}#fns .n{margin-top:10px}#fns .v2{font-weight:600;margin-top:10px}
+</style>
+<section id="fns"><h2 data-r>Four celebrations</h2><div id="flist"></div></section>
+
+<style>#prog{padding-bottom:26px}#list{position:relative;margin:34px auto 0;max-width:380px;padding-bottom:8px}#list canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#prog article{width:50%;padding:0 34px 0 0;text-align:right;min-height:132px;position:relative}#prog article:nth-of-type(even){margin-left:50%;padding:0 0 0 34px;text-align:left}
+#prog time{display:block;font:27px/1.100 "Invite Serif",serif;color:#a5682a}#prog h3{font:42px/1.050 "Imperial Script","Pinyon Script",cursive}#prog article p{font-size:15px;line-height:1.450}
+#bouq{display:block;width:104%;margin:14px -2% 0;position:relative;z-index:2;transform-origin:50% 90%}
+#dress{padding:42% 30px 100px;margin-top:-34%;border-radius:50% 50% 50% 50%/70px 70px 58px 58px}
+#sw{position:relative;height:120px;margin:26px -30px 0}#sw canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<section id="prog"><h2 data-r>The Nikah day</h2><div id="list"></div></section>
+<img id="bouq" src="a/c159fcaa9df9.webp" alt="" data-b>
+<section id="dress" class="dark"><h2 data-r>Dress code</h2><p data-r class="gap">Modest and festive, in pearl, champagne, blush, rose and wine</p>
+ <div id="sw" role="img" aria-label="Pearl, champagne, blush, rose and wine"><canvas></canvas></div></section>
+
+<style>#cd{display:flex;justify-content:center;gap:26px;margin-top:20px}#cd b{display:block;font:50px/1 "Invite Serif",serif}
+#rsvp{padding:86px 34px 66%;margin:44px 18px 0;border-radius:999px 999px 0 0}
+form{display:grid;gap:18px;max-width:300px;margin:26px auto 0;text-align:left}label{font-size:15px;color:var(--soft)}
+input,select{width:100%;height:48px;margin-top:4px;background:none;border:0;border-bottom:1px solid var(--soft);color:var(--cream);font:16px "Invite Sans",sans-serif;padding:0 4px;border-radius:0}option{background:#4b0f2b;color:#fff}
+#msg{min-height:24px;text-align:center;font-size:15px}
+#end{position:absolute;bottom:-4px;width:58%;pointer-events:none}#endw{position:relative}#endw img{position:absolute;bottom:0;width:50%}</style>
+<section class="nofilm" style="padding-bottom:40px"><h2 data-r>Until the Nikah</h2><div id="cd" data-r><div><b id="cdd">0</b>days</div><div><b id="cdh">0</b>hours</div><div><b id="cdm">0</b>minutes</div></div></section>
+<div id="endw"><section id="rsvp" class="dark" data-pearl="open">
+ <svg data-r class="sprig"><use href="#spr"/></svg>
+ <div class="nofilm"><h2 data-r style="margin-top:22px">Will you<br>join us?</h2><p data-r class="gap">Please reply by <span data-c="replyBy"></span></p>
+ <form data-r id="f"><label>Your name<input id="gname" autocomplete="name" maxlength="80"></label><label>Attending<select id="gyes"><option>Yes, in sha Allah</option><option>Sorry, unable to attend</option></select></label><label>Number of guests<select id="gnum"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></label>
+ <a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/917078662106">Reply on WhatsApp</a><p id="msg" role="status"></p></form><svg data-r class="sprig" style="margin-top:26px"><use href="#spr"/></svg></div>
+ <p data-r class="d" style="font-size:24px;line-height:1.35;margin-top:28px">Barakallahu laka wa baraka ‘alayka wa jama‘a baynakuma fi khayr</p>
+ <p data-r class="gap">May Allah bless you, shower His blessings upon you, and unite you both in goodness.</p>
+ <h2 data-r style="margin-top:36px;font-size:min(13cqw,58px);white-space:nowrap"><span data-c="groom"></span> &amp; <span data-c="bride"></span></h2><p data-r class="gap">We look forward to your presence and your duas</p>
+ </section><img src="a/f836bf428e24.webp" alt="" style="right:-5%" data-e="1"><img src="a/f836bf428e24.webp" alt="" style="left:-5%" data-e="-1"></div>
+</main>
+
+<button id="gate" type="button" aria-label="Open the clasp to see your invitation"><canvas id="cloth" aria-hidden="true"></canvas><canvas id="beads" aria-hidden="true"></canvas><span id="hint">Touch the clasp</span></button>
+<button id="snd" type="button" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+
+<script>
+/* ---------- Change the details here ---------- */
+const CARD={
+ groom:'Ibrahim', bride:'Hiba',
+ brideParents:'Mr. & Mrs. Nadeem Farooqui', groomParents:'Mr. & Mrs. Arshad Mirza',
+ date:'2027-10-08', start:'17:30', end:'22:30', time:'5:30 pm', offset:'+05:30', zone:'Asia/Kolkata',
+ venue:'Moti Manzil', address:'Banjara Hills, Hyderabad',
+ replyBy:'24 September 2027',
+ whatsapp:'917078662106',   // RSVP messages come to this number
+ functions:[   // photos: one or two for each function; put the couple's own photos here
+  {name:'Haldi', when:'Wednesday, 6 October, 4:00 pm', where:'Farooqui House, Banjara Hills', note:'Wear yellow, bring your laughter and stay for chai.', photos:['a/b8396eb14853.webp']},
+  {name:'Mehendi', when:'Thursday, 7 October, 6:00 pm', where:'Farooqui House, Banjara Hills', note:'An evening of henna, bangles and sweets for the ladies of both families.', photos:['a/bde4fe92a528.webp','a/15db35d18b83.webp']},
+  {name:'Nikah', when:'Friday, 8 October, 5:30 pm', where:'Moti Manzil, Banjara Hills', note:'Join us as they say qubool hai and sign their nikahnama.', photos:['a/769be0ee6c54.webp','a/bdcd467f6b28.webp']},
+  {name:'Walima', when:'Sunday, 10 October, 8:00 pm', where:'Mirza Gardens, Jubilee Hills', note:'Dinner under the lights, hosted by the family of the groom.', photos:['a/71c4cecf7d5e.webp','a/5247572bd83b.webp']}],
+ programme:[['5:30 pm','Welcome','Rose sherbet and salaams'],['6:00 pm','Nikah','Qubool hai, three times over'],['7:30 pm','Family photos','Bring your best smile'],['8:15 pm','Dinner','Hyderabadi dawat']]
+};
+/* --------------------------------------------- */
+</script>
+<script>
+/* A silk cover, drawn as lit cloth in WebGL. Everything is a function of t (seconds after the tap). */
+const Cloth = (() => {
+  const VS = `attribute vec4 a;attribute float z;uniform vec2 R;varying vec2 uv;varying float h;
+  void main(){uv=a.zw;h=z;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);}`;
+  const FS = `#extension GL_OES_standard_derivatives : enable
+  precision highp float;varying vec2 uv;varying float h;uniform vec2 R;uniform int K;uniform float S,A,N,T,G,seed;
+  uniform vec3 deep,mid,lite;
+  float H(vec2 p){
+    if(K==0){float x=p.x*N+seed+.10*sin(p.y*2.6+p.x*9.)+.05*sin(p.y*5.+p.x*23.);
+      return A*(.62*sin(6.2832*x)+.30*sin(6.2832*x*1.618+1.)+.16*sin(6.2832*x*2.71+p.y*1.5));}
+    if(K==1){float q=pow(p.y,.85);return A*(.8*sin(6.2832*(q*N+.12*sin(p.x*3.14)))+.25*sin(6.2832*(q*N*2.3+p.x)));}
+    if(K==2){float f=1.-p.x;float s=p.y-.5;return A*(f*(1.1*cos(s*N)+.4*sin(s*N*1.9+seed))+.35*sin(p.x*5.+s*3.+seed));}
+    if(K==3){return A*(.7*sin(p.y*N+p.x*2.+seed)+.35*sin(p.y*N*1.8-p.x*4.));}
+    if(K==4){return A*sin(6.2832*(p.x*N+p.y*.55))*.55+A*2.2*sqrt(max(0.,1.-pow(2.*p.y-1.,2.)));}
+    if(K==6){vec2 q=vec2(1.-p.x,(p.y-G)*T);float r=length(q),an=atan(q.y,q.x);float pull=exp(-r*1.7)*smoothstep(0.,.10,r);
+      float x=p.x*N+seed+.16*sin(p.y*3.2+p.x*4.)+.07*sin(p.y*7.+p.x*11.);
+      return A*((1.-.75*pull)*(.75*sin(6.2832*x)+.32*sin(6.2832*x*1.71+p.y*2.))+pull*1.15*sin(an*9.+seed*5.)*min(1.,r*3.));}
+    return 0.;}
+  void main(){
+    vec2 dx=dFdx(uv),dy=dFdy(uv);
+    if(K==5){float e=smoothstep(0.,.35,uv.y)*smoothstep(0.,.35,1.-uv.y)*smoothstep(0.,.1,1.-uv.x);gl_FragColor=vec4(0.,0.,0.,e*A);return;}
+    float c=H(uv);
+    vec3 n=normalize(vec3(-(H(uv+dx)-c+dFdx(h)),(H(uv+dy)-c+dFdy(h)),1.));
+    vec3 L=normalize(vec3(-.42,-.40,.80));float d=max(dot(n,L),0.);
+    vec3 V=normalize(vec3(0.,0.,1.));float sp=max(dot(n,normalize(L+V)),0.);
+    float oc=clamp(c/max(A,.0001)*.5+.5,0.,1.);vec3 col;
+    vec2 q=gl_FragCoord.xy/R;
+    float gr=fract(sin(dot(floor(gl_FragCoord.xy*.7),vec2(12.99,78.23)))*43758.5)-.5;
+    if(K==6){
+      col=mix(deep,mid,smoothstep(.30,1.,d));col+=lite*(pow(sp,10.)*.34+pow(sp,48.)*.34);
+      vec2 z=vec2(uv.x,uv.y*T)*5.5;vec2 c2=floor(z);z=fract(z)-.5;if(mod(c2.x+c2.y,2.)>.5)z*=1.35;z=abs(z);float st=min(max(z.x,z.y),(z.x+z.y)*.7071);
+      float ln=1.-smoothstep(.012,.030,abs(st-.27));ln=max(ln,1.-smoothstep(.010,.026,abs(st-.13)));col+=(ln*.050+(1.-smoothstep(.25,.28,st))*.018)*(sp*1.6-.45);
+      float e=(1.-uv.x),w=fwidth(uv.x);float band=1.-smoothstep(.030,.034,e);vec3 gd=mix(vec3(.62,.40,.16),vec3(1.,.88,.60),pow(sp,3.));
+      float tw=.75+.25*sin(uv.y*T*420.+e*90.);col=mix(col,gd*tw,(1.-smoothstep(.0085,.0110,e))*.95);
+      col=mix(col,gd,(1.-smoothstep(w*.8,w*1.8,abs(e-.030)))*.8);
+      gl_FragColor=vec4(col*(1.+gr*.02),1.);return;}
+    if(K<=1){
+      float rim=pow(1.-n.z,1.6);
+      col=mix(deep,mid,smoothstep(.25,1.,d)*(.25+.75*oc));
+      col+=lite*(pow(sp,9.)*.50*oc+rim*.26*d*oc);
+      col*=.72+.55*exp(-pow((q.y-.56)/.42,2.))*(1.-.35*abs(q.x-.5)*2.);
+      col*=1.+gr*.16;
+      if(K==0&&G<0.)col*=smoothstep(0.,.05,1.-uv.x)*.5+.5;
+      if(K==1)col*=.45+.55*smoothstep(0.,.45,uv.y);
+    }else if(K==4){
+      col=mix(vec3(.17,.075,.03),vec3(.86,.60,.33),pow(d,1.7));col+=vec3(1.,.86,.62)*pow(sp,22.)*.9;
+    }else{
+      col=mix(deep*1.6,mid*1.25,smoothstep(.15,1.,d));
+      col+=lite*(pow(sp,7.)*.42+pow(sp,34.)*.55);
+      float e=min(uv.y,1.-uv.y);float w=fwidth(uv.y);
+      float pipe=1.-smoothstep(w*1.0,w*2.6,abs(e-w*2.2));col=mix(col,vec3(.17,.12,.04),pipe*.85);
+      if(K==2)col*=.42+.58*smoothstep(0.,.34,uv.x);
+    }
+    if(K==0&&G>0.){ /* backdrop: pools of stage light */
+      float y=q.y+T;float b=exp(-pow((fract(y*.62+.12)-.5)/.21,2.));
+      col*=mix(.10,G,b);}
+    if(K==2||K==3){col*=.97+.05*sin(gl_FragCoord.x*1.1)*sin(gl_FragCoord.y*1.1);gl_FragColor=vec4(col,K==2?.92:.86);return;}gl_FragColor=vec4(col,1.);}`;
+  const U = ['R','K','S','A','N','T','G','seed','deep','mid','lite'];
+  const PAL = { deep:[.56,.44,.33], mid:[.93,.85,.73], lite:[.40,.37,.32] };
+
+  function make(cv) {
+    const gl = cv.getContext('webgl', { antialias:true, alpha:true, premultipliedAlpha:false, preserveDrawingBuffer:true });
+    if (!gl || !gl.getExtension('OES_standard_derivatives')) return null;
+    const P = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+      const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(o)); return null; }
+      gl.attachShader(P, o);
+    }
+    gl.linkProgram(P); gl.useProgram(P);
+    const u = {}; U.forEach(k => u[k] = gl.getUniformLocation(P, k));
+    const la = gl.getAttribLocation(P, 'a'), lz = gl.getAttribLocation(P, 'z');
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.enableVertexAttribArray(la); gl.enableVertexAttribArray(lz);
+    gl.vertexAttribPointer(la, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(lz, 1, gl.FLOAT, false, 20, 16);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const idx = {};
+    function mesh(nu, nv) {
+      const k = nu + '_' + nv; if (idx[k]) return idx[k];
+      const a = []; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const p = i*(nv+1)+j, q = p+nv+1; a.push(p,q,p+1, p+1,q,q+1); }
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(a), gl.STATIC_DRAW);
+      return idx[k] = { b, n:a.length, d:new Float32Array((nu+1)*(nv+1)*5) };
+    }
+    const g = { gl, W:0, H:0, S:0,
+      size(w, h) { cv.width = w; cv.height = h; g.W = w; g.H = h; g.S = Math.min(w, h*.56); gl.viewport(0,0,w,h); },
+      clear() { gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); },
+      patch(kind, f, nu, nv, o = {}) {
+        const m = mesh(nu, nv), d = m.d; let c = 0;
+        for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+          const p = f(i/nu, j/nv); d[c++] = p[0]; d[c++] = p[1]; d[c++] = i/nu; d[c++] = j/nv; d[c++] = p[2] || 0; }
+        gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.b);
+        gl.uniform2f(u.R, g.W, g.H); gl.uniform1i(u.K, kind); gl.uniform1f(u.S, g.S);
+        gl.uniform1f(u.A, o.A ?? 1); gl.uniform1f(u.N, o.N ?? 1); gl.uniform1f(u.T, o.T ?? 0); gl.uniform1f(u.G, o.G ?? 0); gl.uniform1f(u.seed, o.seed ?? 0);
+        gl.uniform3fv(u.deep, PAL.deep); gl.uniform3fv(u.mid, PAL.mid); gl.uniform3fv(u.lite, PAL.lite);
+        gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+      } };
+    return g;
+  }
+
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b-a)*k;
+  const ss = (a, b, x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); };
+  const io = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+
+  /* silk cover: two flaps that slide off, the free inner corners first */
+  const SEAM = .47;
+  function silk(g, t, idle) {
+    const { W, H, S } = g, cx = W/2; g.clear(); if (t > 4.4) return;
+    const flap = (s, off) => (u, v) => {
+      const d = .72*Math.pow(1-u, 1.15) + .16*v, q = cl((t - 1.15 - d)/1.55), e = q*q, br = Math.sin(idle*1.1 + v*3 + u*2)*.0016*S*(1-q);
+      const x = mix(-W/2 - .06*S, (s < 0 ? .000 : .012)*S, u), y = v*H*1.02 - .004*S + e*H*(1.30 - .5*v);
+      return [cx - s*0 + (s < 0 ? x : -x) + s*(e*.20*W*u + Math.sin(v*6 + t*5)*.018*S*Math.sin(q*3.14)*u) + off*.6 + br, y + off, .05*S*Math.sin(q*3.14)*Math.sin(u*7 + v*4)]; };
+    for (const s of [-1, 1]) {
+      const f = flap(s, 0), sh = flap(s, .03*S);
+      g.patch(5, (a, v) => { const p = sh(1, a*1.06 - .05); const w = (v - .5)*.12*S; return [p[0] + w, p[1], 0]; }, 40, 8, { A:.30*(1 - ss(1.05, 1.5, t)) });
+      g.patch(6, f, 46, 60, { A:S*.0115, N:Math.max(2.2, W/2/S*4.4), seed:s < 0 ? .15 : .62, G:SEAM, T:H/(W/2 + .06*S) });
+    }
+  }
+  return { make, silk, SEAM, io, ss, cl, mix };
+})();
+</script>
+<script>{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], { io, ss, cl } = Cloth, esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const when = new Date(CARD.date + 'T' + CARD.start + ':00' + CARD.offset), F = o => when.toLocaleString('en-GB', { timeZone:CARD.zone, ...o }), [Y, M, D] = CARD.date.split('-');
+const T = { ...CARD, wd:F({ weekday:'long' }), dmy:F({ day:'numeric', month:'long', year:'numeric' }), dd:String(+D), mon:F({ month:'short' }), year:Y, mm:M, yy:Y.slice(2) };
+$$('[data-c]').forEach(e => e.textContent = T[e.dataset.c]); document.title = `${CARD.groom} and ${CARD.bride} Nikah invitation`;
+{ const to = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 60); if (to) $('#dear').textContent = 'Dear ' + to; }   // a personal link for each guest: moti-clasp.html?to=Sara
+$('#flist').innerHTML = CARD.functions.map((f, i) => { const im = (p, c, m) => `<div class="ph ${c}" data-pearl="${m}"><div class="im"><img src="${esc(p)}" alt="${esc(f.name)}"></div></div>`, [a, b] = f.photos;
+  return `<article><div class="pics" data-r>${im(a, b ? (i%2 ? '' : 'right') : 'solo', 'arch')}${b ? im(b, 'oval', 'oval') : ''}</div><h3 data-r>${esc(f.name)}</h3><p class="t" data-r>${esc(f.when)}</p><p class="v2" data-r>${esc(f.where)}</p><p class="n" data-r>${esc(f.note)}</p></article>`; }).join('');
+$('#list').innerHTML = '<canvas></canvas>' + CARD.programme.map(([t, n, d]) => `<article><div data-r><time>${esc(t)}</time><h3>${esc(n)}</h3><p>${esc(d)}</p></div></article>`).join('');
+{ const loc = CARD.venue + ', ' + CARD.address, st = t => CARD.date.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
+  $('#map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc);
+  $('#gc').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action:'TEMPLATE', text:`Nikah of ${CARD.groom} & ${CARD.bride}`, dates:st(CARD.start) + '/' + st(CARD.end), ctz:CARD.zone, location:loc }); }
+const film = !!window.FILM, calm = matchMedia('(prefers-reduced-motion:reduce)').matches && !film, gate = $('#gate'), snd = $('#snd'), g = Cloth.make($('#cloth')), { mix } = Cloth, TAU = Math.PI*2;
+if (film) $$('.nofilm').forEach(e => e.style.display = 'none');
+// ---- beads, painted once
+const bead = (st, glow = '#fff') => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), q = x.createRadialGradient(50, 42, 3, 64, 64, 62); st.forEach((k, i) => q.addColorStop([0, .34, .62, .84, .95, 1][i], k)); x.fillStyle = q; x.beginPath(); x.arc(64, 64, 61, 0, 7); x.fill(); x.globalCompositeOperation = 'source-atop';
+  const b = x.createRadialGradient(86, 98, 4, 86, 98, 44); b.addColorStop(0, 'rgba(255,240,225,.6)'); b.addColorStop(1, 'rgba(255,240,225,0)'); x.fillStyle = b; x.fillRect(0, 0, 128, 128);
+  const h = x.createRadialGradient(45, 36, 0, 45, 36, 17); h.addColorStop(0, glow); h.addColorStop(.4, 'rgba(255,255,255,.85)'); h.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = h; x.fillRect(0, 0, 128, 128); return c; };
+const PE = bead(['#ffffff','#fffaf2','#f3e6d8','#d9c3b0','#b2937f','#cdb6a4']), GO = bead(['#fff6d8','#f3d391','#cf9b4d','#8f5f24','#6b4214','#b98a45']);
+const SW = [PE, bead(['#fff4dc','#f2dbae','#dcb97c','#b48d50','#8b6530','#c9a467']), bead(['#fff1ee','#f8d6d0','#e6b0ab','#c28582','#9a5f60','#d3a09d']), bead(['#ffd9e2','#e88aa5','#c4527a','#93305a','#6b1c3f','#b35a7f']), bead(['#d98aa8','#9c2f5c','#6d1540','#46092a','#2d041a','#7d2a52'])];
+const dot = (x, s, px, py, r) => x.drawImage(s, px - r, py - r, 2*r, 2*r);
+const shade = (x, px, py, r, a = .22) => { x.fillStyle = `rgba(60,18,22,${a})`; x.beginPath(); x.arc(px + r*.28, py + r*.55, r*1.02, 0, 7); x.fill(); };
+const fit = c => { const r = film ? devicePixelRatio : Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, x = c._x || (c._x = c.getContext('2d')); if (c.width !== Math.round(w*r) || c.height !== Math.round(h*r)) { c.width = Math.round(w*r); c.height = Math.round(h*r); } x.setTransform(r, 0, 0, r, 0, 0); return [x, w, h]; };
+// ---- the clasp: an eight-point star of gold with a garnet, cut in two halves
+const clasp = (() => { const Z = 400, c = document.createElement('canvas'); c.width = c.height = Z; const x = c.getContext('2d'); x.translate(Z/2, Z/2);
+  const star = (r, k) => { x.beginPath(); for (let i = 0; i < 16; i++) { const q = i%2 ? r*k : r, a = i*TAU/16 - TAU/4; x[i ? 'lineTo' : 'moveTo'](Math.cos(a)*q, Math.sin(a)*q); } x.closePath(); };
+  const gold = x.createLinearGradient(-140, -150, 130, 150); [['#fff3cf', 0], ['#e9bd72', .25], ['#a86f2c', .5], ['#f6dc9f', .68], ['#8a5520', 1]].forEach(([k, s]) => gold.addColorStop(s, k));
+  for (let i = 0; i < 8; i++) { const a = i*TAU/8 - TAU/4; dot(x, PE, Math.cos(a)*172, Math.sin(a)*172, 24); }
+  x.fillStyle = '#5e3512'; star(168, .765); x.fill(); x.fillStyle = gold; star(160, .765); x.fill();
+  x.strokeStyle = '#fff0c4'; x.lineWidth = 3; star(148, .765); x.stroke(); x.strokeStyle = '#7a4a1a'; x.lineWidth = 4; star(134, .765); x.stroke();
+  x.strokeStyle = '#8a5520'; x.lineWidth = 3.500; for (let i = 0; i < 16; i++) { x.save(); x.rotate(i*TAU/16); x.beginPath(); x.ellipse(0, -98, 9, 19, 0, 0, 7); x.stroke(); x.restore(); }
+  for (let i = 0; i < 26; i++) { const a = i*TAU/26; dot(x, GO, Math.cos(a)*76, Math.sin(a)*76, 10); }
+  const q = x.createRadialGradient(-18, -24, 4, 0, 0, 66); [['#ff9db8', 0], ['#c2184f', .35], ['#7c0b34', .75], ['#3d0319', 1]].forEach(([k, s]) => q.addColorStop(s, k)); x.fillStyle = q; x.beginPath(); x.arc(0, 0, 65, 0, 7); x.fill();
+  x.strokeStyle = '#ffd3df66'; x.lineWidth = 2; star(46, .765); x.stroke(); x.beginPath(); for (let i = 0; i < 8; i++) { const a = i*TAU/8 - TAU/4; x.moveTo(Math.cos(a)*46, Math.sin(a)*46); x.lineTo(Math.cos(a)*63, Math.sin(a)*63); } x.stroke();
+  const h = x.createRadialGradient(-22, -30, 0, -22, -30, 26); h.addColorStop(0, '#ffffffee'); h.addColorStop(1, '#ffffff00'); x.fillStyle = h; x.fillRect(-60, -60, 80, 60); return c; })();
+// ---- three strands on each side, simulated as ropes with a fixed step so the motion is always the same
+let sim = null;
+const half = (W, H, S) => { const y0 = H*Cloth.SEAM, sides = [-1, 1].map(s => [-1, 0, 1].map(k => { const r = (k ? .024 : .030)*S, A = [W/2 + s*(W/2 - .075*S), y0 + k*.125*S - .005*S], B = [W/2 + s*.085*S, y0 + k*.045*S], sg = .034*S, P = [], L = Math.hypot(A[0]-B[0], A[1]-B[1]), n = Math.max(4, Math.round(L*1.012/(2*r)));
+    for (let i = 0; i <= n; i++) { const u = i/n, x = mix(A[0], B[0], u), y = mix(A[1], B[1], u) + sg*4*u*(1-u); P.push([x, y, x, y]); } return { r, s, k, P, d:L*1.012/n, gold:k ? 6 : 5 }; }));
+  return { W, H, S, y0, sides, t:0 }; };
+const REL = .52, OFF = 1.62, DT = 1/120;
+function advance(m, t) { while (m.t < t) { m.t += DT; if (m.t < REL) continue; const G = 3.1*m.S*DT*DT;
+    m.sides.forEach((st, si) => { const s = si ? 1 : -1; st.forEach(({ P, d }) => { P.forEach((p, i) => { if (i === 0 && m.t < OFF) return; const vx = (p[0]-p[2])*.9955, vy = (p[1]-p[3])*.9955; p[2] = p[0]; p[3] = p[1]; p[0] += vx + (m.t < REL + .12 && i > P.length*.5 ? s*.00016*m.S : 0); p[1] += vy + G; }); });
+      for (let it = 0; it < 14; it++) { st.forEach(({ P, d }) => { for (let i = 1; i < P.length; i++) { const a = P[i-1], b = P[i], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx, dy) || 1, k = (l - d)/l, pin = i === 1 && m.t < OFF, w = pin ? 1 : .5; if (!pin) { a[0] += dx*k*.5; a[1] += dy*k*.5; } b[0] -= dx*k*w; b[1] -= dy*k*w; } });
+        const e = st.map(q => q.P[q.P.length-1]), q = .045*m.S; for (const [a, b, l0] of [[e[0], e[1], q], [e[1], e[2], q], [e[0], e[2], 2*q]]) { const dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx, dy) || 1, k = (l - l0)/l*.5; a[0] += dx*k; a[1] += dy*k; b[0] -= dx*k; b[1] -= dy*k; } } }); } }
+function drawGate(t, now) { const [x, W, H] = fit($('#beads')), S = Math.min(W, H*.56); x.clearRect(0, 0, W, H); if (t > 3.6) return;
+  if (!sim || sim.W !== W || sim.H !== H || t < sim.t - .05) sim = half(W, H, S); advance(sim, t);
+  const { sides, y0 } = sim, idle = t < 0 ? 1 : 0, sway = i => idle*Math.sin(now*1.3 + i*.25)*.0025*S;
+  for (const st of sides) for (const { P, r } of st) P.forEach((p, i) => shade(x, p[0], p[1] + sway(i), r, .20));
+  for (const st of sides) for (const { P, r, s, k } of st) for (let j = 3; j > 0; j--) { const px = P[0][0] + s*j*1.86*r, py = P[0][1] - j*.62*r + k*j*.55*r + sway(0); shade(x, px, py, r, .20); dot(x, PE, px, py, r*1.02); }
+  for (const st of sides) for (const { P, r, gold } of st) P.forEach((p, i) => { const au = i%gold === gold - 2; dot(x, au ? GO : PE, p[0], p[1] + sway(i), au ? r*.80 : r*1.02); });
+  const R = .150*S, op = ss(.26, REL, t), pr = 1 - .06*(ss(0, .12, t) - ss(.12, .26, t));
+  sides.forEach((st, si) => { const s = si ? 1 : -1, a = st[0].P.at(-1), b = st[2].P.at(-1), mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2 + sway(6), rot = Math.atan2(b[1]-a[1], b[0]-a[0]) - TAU/4;
+    x.save(); x.translate(mx, my); x.rotate(rot); x.translate(-s*(.085*S) + s*op*.030*S*(t < REL + .02 ? 1 : 1), 0); x.scale(pr, pr);
+    x.beginPath(); x.rect(s < 0 ? -R*1.3 : 0, -R*1.3, R*1.3, R*2.6); x.clip(); x.shadowColor = 'rgba(60,18,22,.45)'; x.shadowBlur = R*.16*2; x.shadowOffsetY = R*.18; x.drawImage(clasp, -R, -R, 2*R, 2*R); x.restore(); });
+  const gl = Math.pow(Math.max(0, Math.sin(now*1.15)), 26)*idle + (ss(.05, .2, t) - ss(.2, .55, t)); if (gl > .01) { x.save(); x.translate(W/2 - R*.16, y0 - R*.2); x.rotate(now*.4); x.fillStyle = `rgba(255,250,235,${gl})`; for (let i = 0; i < 4; i++) { x.rotate(TAU/4); x.beginPath(); x.moveTo(0, -R*.045); x.quadraticCurveTo(R*.06, 0, R*.85*gl, 0); x.quadraticCurveTo(R*.06, 0, 0, R*.045); x.fill(); } x.restore(); } }
+// ---- hero: a scalloped arch of gold and pearls, and swags of pearls hung across the top
+const NS = 'http://www.w3.org/2000/svg', along = d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); return p; };
+let arch = null;
+function archPath(w, h) { const R = w*.335, cx = w/2, sp = Math.max(h*.30, R + w*.17), bot = h*.80, n = 7, P = []; for (let i = 0; i <= n; i++) { const a = Math.PI + i/n*Math.PI; P.push([cx + Math.cos(a)*R, sp + Math.sin(a)*R*1.02]); }
+  let d = `M${cx-R} ${bot}V${sp}`; for (let i = 1; i <= n; i++) { const l = Math.hypot(P[i][0]-P[i-1][0], P[i][1]-P[i-1][1]), r = l*.56; d += `A${r} ${r} 0 0 1 ${P[i][0]} ${P[i][1]}`; } return d + `V${bot}`; }
+function drawHero(t, now) { const [x, w, h] = fit($('#hc')); x.clearRect(0, 0, w, h); if (!arch || arch.w !== w || arch.h !== h) { const d = archPath(w, h), p = along(d); arch = { w, h, p2:new Path2D(d), L:p.getTotalLength(), pts:[] }; const r = w*.0125, n = Math.round(arch.L/(2*r)); arch.r = r; for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(i/n*arch.L); arch.pts.push([q.x, q.y]); } }
+  const k = io((t - 2.3)/2.6), n = arch.pts.length, mid = n/2; x.globalAlpha = ss(2.2, 3.2, t); x.fillStyle = 'rgba(40,6,22,.35)'; x.fill(arch.p2); x.globalAlpha = 1;
+  arch.pts.forEach((p, i) => { const from = Math.min(i, n - 1 - i)/mid, q = cl((k*1.12 - from)*9); if (q <= 0) return; const au = i%8 === 4; x.globalAlpha = q; dot(x, au ? GO : PE, p[0], p[1], arch.r*(au ? 1.25 : 1)*(1.6 - .6*q)); }); x.globalAlpha = 1;
+  const S = w, D = io((t - 1.7)/2.2), rr = w*.0135, wob = (i, a) => calm ? 0 : Math.sin(now*.9 + i)*a;
+  const swag = (ax, bx, y0, dep, r, id) => { const len = Math.hypot(bx - ax, dep*2.1), m = Math.max(6, Math.round(len/(2*r))); for (let i = 0; i <= m; i++) { const u = i/m, px = mix(ax, bx, u) + Math.sin(u*Math.PI)*wob(id, w*.006), py = y0 + dep*4*u*(1-u) + Math.sin(u*Math.PI)*wob(id*2, w*.003), au = i%9 === 4; shade(x, px, py, r, .25); dot(x, au ? GO : PE, px, py, au ? r*1.2 : r); } };
+  const drop = (ax, y0, m, r, id, big) => { const a = wob(id*1.7, .045); let px = ax, py = y0; for (let i = 0; i < m; i++) { px = ax + Math.sin(a)*(i*2*r); py = y0 + Math.cos(a)*(i*2*r); dot(x, i%6 === 5 ? GO : PE, px, py, r*(i%6 === 5 ? 1.15 : 1)); } py += r*.6 + big; px += Math.sin(a)*big; dot(x, GO, px, py - big*.95, r*1.2); dot(x, PE, px, py + big*.35, big); };
+  const up = (1 - D)*-h*.34; x.save(); x.translate(0, up);
+  swag(-.04*w, .52*w, -.01*h, .085*h, rr, 1); swag(.48*w, 1.04*w, -.01*h, .085*h, rr, 2); swag(-.06*w, .30*w, -.01*h, .125*h, rr*1.1, 3); swag(.70*w, 1.06*w, -.01*h, .125*h, rr*1.1, 4);
+  for (const [px, m, id] of [[.045, 15, 1], [.115, 10, 2], [.955, 15, 3], [.885, 10, 4]]) drop(px*w, 0, Math.round(m*h/w*.62), rr*.92, id, w*.021); drop(.5*w, 0, 5, rr*.95, 5, w*.024); x.restore(); }
+// ---- pearl edging that threads itself as each panel comes into view
+const edged = $$('[data-pearl]').map(e => { const c = document.createElement('canvas'), m = 16; c.className = 'pl'; c.style.cssText = `left:${-m}px;top:${-m}px;width:calc(100% + ${2*m}px);height:calc(100% + ${2*m}px)`; e.append(c); return { e, c, m, open:e.dataset.pearl === 'open', oval:e.dataset.pearl === 'oval', k:-1 }; });
+function drawEdges(vh, all) { for (const o of edged) { const b = o.e.getBoundingClientRect(); if (!film && (b.bottom < -80 || b.top > vh + 80)) continue; const k = all ? 1 : cl((vh*.86 - b.top)/Math.min(vh*.9, b.height)); const key = Math.round(k*400) + '_' + Math.round(b.width) + '_' + Math.round(b.height); if (key === o.key) continue; o.key = key;
+    const [x, w, h] = fit(o.c); x.clearRect(0, 0, w, h); if (o.sz !== w + 'x' + h) { o.sz = w + 'x' + h; const m = o.m, l = m, r = w - m, R = (r - l)/2, t = m, bt = h - m, q = 26, p = along(o.oval ? `M${w/2} ${bt}A${R} ${(bt-t)/2} 0 0 1 ${w/2} ${t}A${R} ${(bt-t)/2} 0 0 1 ${w/2} ${bt}` : o.open ? `M${l} ${bt}V${t+R}A${R} ${R} 0 0 1 ${r} ${t+R}V${bt}` : `M${w/2} ${bt}H${l+q}A${q} ${q} 0 0 1 ${l} ${bt-q}V${t+R}A${R} ${R} 0 0 1 ${r} ${t+R}V${bt-q}A${q} ${q} 0 0 1 ${r-q} ${bt}Z`), L = p.getTotalLength(), n = Math.round(L/11.2); o.pts = []; for (let i = 0; i < n; i++) { const z = p.getPointAtLength(i/n*L); o.pts.push([z.x, z.y]); } }
+    o.pts.forEach((p, i) => { const q = cl((k*1.08*(h - 2*o.m) - (p[1] - o.m))/26); if (q <= 0) return; const au = i%9 === 4; x.globalAlpha = q; shade(x, p[0], p[1], 5.600, .22); dot(x, au ? GO : PE, p[0], p[1], (au ? 6.800 : 5.700)*(1.5 - .5*q)); }); x.globalAlpha = 1; } }
+// ---- the programme hangs on one long strand
+const list = $('#list'), lc = $('#list canvas'), arts = $$('#list article');
+function drawList(vh, all) { const b = list.getBoundingClientRect(); if (b.bottom < -60 || b.top > vh + 60) return; const [x, w, h] = fit(lc), r = 5.600, head = all ? h : cl((vh*.80 - b.top)/h)*h, ys = arts.map(a => a.offsetTop + 22); x.clearRect(0, 0, w, h);
+  for (let y = r; y < h - r; y += 2*r) { if (y > head) break; const near = ys.some(q => Math.abs(q - y) < 20), q = cl((head - y)/40), px = w/2 + Math.sin(y*.024)*4; if (near) continue; x.globalAlpha = q; shade(x, px, y, r, .2); dot(x, PE, px, y - (1-q)*14, r); }
+  ys.forEach((y, i) => { const q = cl((head - y)/60); if (q <= 0) return; const z = q*(1 + .35*Math.sin(q*Math.PI)); x.globalAlpha = q; const px = w/2 + Math.sin(y*.024)*4; x.save(); x.translate(px, y); x.rotate((1-q)*1.6); x.drawImage(clasp, -21*z, -21*z, 42*z, 42*z); x.restore(); }); x.globalAlpha = 1; }
+// ---- dress code: five colours strung on a swag
+function drawSw(vh, now, all) { const c = $('#sw canvas'), b = c.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return; const [x, w, h] = fit(c), k = all ? 1 : cl((vh*.97 - b.top)/(vh*.24)), e = 1 - Math.pow(1 - k, 3), Y = u => 9 + 62*4*u*(1-u)*(.35 + .65*e) + (calm ? 0 : Math.sin(now*1.1)*1.5*Math.sin(u*Math.PI)), R = 25; x.clearRect(0, 0, w, h);
+  const at = [.18, .34, .5, .66, .82], m = Math.round(w*1.10/11); for (let i = 0; i <= m; i++) { const u = i/m; if (at.some(a => Math.abs(a - u)*w < R + 6)) continue; shade(x, u*w, Y(u), 5.500, .3); dot(x, i%9 === 4 ? GO : PE, u*w, Y(u), 5.600); }
+  at.forEach((a, i) => { const q = cl(k*2.2 - i*.24), r = R*(q*(1 + .25*Math.sin(q*Math.PI))); if (r <= 0) return; dot(x, GO, a*w - R - 3, Y(a), 5); dot(x, GO, a*w + R + 3, Y(a), 5); shade(x, a*w, Y(a), r, .35); dot(x, SW[i], a*w, Y(a), r); }); }
+const pics = $$('.ph img'), heros = $$('[data-h]'), revs = $$('[data-r]'), ends = $$('[data-e]'), bouq = $('#bouq');
+let start = null, sized = '', gone = false;
+const fade = (e, k, d) => { e.style.opacity = k; e.style.transform = `translateY(${((1-k)*d).toFixed(2)}px)`; };
+function paint(now, t) {
+  const vh = innerHeight, y = scrollY, sw = calm ? 0 : 1;
+  if (!gone) { if (g) { const c = $('#cloth'), w = c.clientWidth, h = c.clientHeight, k = w + 'x' + h, r = film ? devicePixelRatio : Math.min(2, devicePixelRatio || 1); if (k !== sized) { sized = k; g.size(Math.round(w*r), Math.round(h*r)); } Cloth.silk(g, t, now); }
+    drawGate(t, now); $('#hint').style.opacity = 1 - ss(0, .25, t); $('#hint').style.transform = `translateX(-50%) scale(${1 + .025*Math.sin(now*2.6)})`; if (t > 4.5) { gone = true; gate.style.display = 'none'; } }
+  if (y < vh) { drawHero(t, now); const k = io((t - 2.6)/2); $('#fr').style.transform = `translate(${((1-k)*40).toFixed(2)}%,${((1-k)*24).toFixed(2)}%) rotate(${(Math.sin(now*.7)*.8*sw).toFixed(3)}deg)`; $('#fl').style.transform = `translate(${(-(1-k)*40).toFixed(2)}%,${((1-k)*24).toFixed(2)}%) scaleX(-1) rotate(${(Math.sin(now*.7 + 1)*.8*sw).toFixed(3)}deg)`; heros.forEach(e => fade(e, io((t - 3.2 - +e.dataset.h)/1.1), 20)); }
+  const end = calm || document.documentElement.scrollHeight - vh - y < 40;
+  revs.forEach(e => { const top = e.getBoundingClientRect().top - (e._d || 0), k = end ? 1 : cl((vh*.97 - top)/(vh*.17)), q = k*k*(3-2*k); e._d = (1-q)*24; fade(e, q, 24); });
+  pics.forEach(e => { const b = e.parentNode.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return; const k = calm ? 1 : cl((vh - b.top)/(vh*.9)); e.style.transform = `scale(${(1.16 - .16*k*(2-k)).toFixed(4)})`; });
+  drawEdges(vh, end); drawList(vh, end); drawSw(vh, now, end);
+  { const p = bouq.offsetTop, k = calm ? 1 : ss(0, 1, (y + vh*1.02 - p)/(vh*.42)); bouq.style.transform = `translateY(${((1-k)*12).toFixed(2)}%) scale(${(.90 + .10*k).toFixed(4)}) rotate(${(Math.sin(now*.7)*.35*sw).toFixed(3)}deg)`; }
+  ends.forEach(e => { const s = +e.dataset.e; e.style.transformOrigin = s > 0 ? '100% 100%' : '50% 100%'; e.style.transform = `${s < 0 ? 'scaleX(-1) ' : ''}rotate(${(Math.sin(now*.7 + s)*.8*sw).toFixed(3)}deg)`; });
+}
+
+const cue = () => { let p = null; try { p = parent.qalamNasheed; } catch (e) {} p = p || window.qalamNasheed; try { if (p) p.currentTime = 6.78; } catch (e) {} };   // the beat lands as the silk falls
+function open(e) { if (start !== null) return; start = performance.now(); snd.hidden = false; if (e) cue(); setTimeout(() => document.body.classList.remove('shut'), calm || !g ? 0 : 4200); }
+gate.onclick = open;
+if (film) { const ring = document.createElement('div'); ring.style.cssText = 'position:fixed;z-index:19;left:50%;top:47%;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid #d9ac68;background:#ffe9c066;opacity:0'; document.body.append(ring);
+  window.seek = (now, t, y) => { const k = cl((t + .25)/.8); ring.style.opacity = k > 0 && k < 1 ? (1-k)*Math.min(1, k*6) : 0; ring.style.transform = `scale(${.25 + k*.95})`; document.body.classList.remove('shut'); scrollTo(0, y); paint(now, t); }; }
+else {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
+  const loop = n => { paint(n/1000, start === null ? -1 : (n - start)/1000 + (calm ? 9 : 0)); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+const tick = () => { const m = Math.max(0, Math.floor((when - Date.now())/6e4)); $('#cdd').textContent = Math.floor(m/1440); $('#cdh').textContent = Math.floor(m/60)%24; $('#cdm').textContent = m%60; };
+tick(); setInterval(tick, 2e4);
+const link = () => { const n = $('#gname').value.trim(), who = CARD.groom + ' and ' + CARD.bride;
+  $('#send').href = 'https://wa.me/' + CARD.whatsapp + '?text=' + encodeURIComponent(`Assalamu Alaikum! ${n ? 'This is ' + n + '. ' : ''}` + ($('#gyes').selectedIndex === 0 ? `In sha Allah we will attend the Nikah of ${who}. Guests: ${$('#gnum').value}.` : `Sorry, we are unable to attend the Nikah of ${who}. Our duas are with you.`)); };
+$('#f').addEventListener('input', link); link(); $('#f').onsubmit = e => e.preventDefault();
+$('#send').onclick = e => { if (!$('#gname').value.trim()) { e.preventDefault(); $('#msg').textContent = 'Please write your name first.'; $('#gname').focus(); } else $('#msg').textContent = 'WhatsApp will open with your reply ready to send.'; };
+}</script>
+<script src="nasheed.js" data-button="snd"></script>
+</body></html>
