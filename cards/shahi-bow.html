@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Royal Bow invitation</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Invite;src:url(a/90e1d1730586.woff) format("woff");font-display:swap}
+@font-face{font-family:Invite;font-style:italic;src:url(a/a9acb6af06b4.woff) format("woff");font-display:swap}
+@font-face{font-family:"Invite Sans";font-weight:100 900;src:url(a/e40a0354c4c2.woff) format("woff");font-display:swap}
+:root{color-scheme:dark;--ink:#fbf1df;--soft:#c9d4f3;--gold:#eac58a;--night:#010616;--blue:#0a2a8f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;color:var(--ink);font:400 16px/1.6 "Invite Sans",system-ui,sans-serif;overflow-x:clip;text-align:center}
+body.shut{overflow:hidden;height:100svh}
+h1,h2,p{margin:0}h1,h2{font-family:Invite,Georgia,serif;font-weight:400;line-height:1.02}
+h2{font-style:italic;font-size:46px}
+canvas{position:fixed;inset:0;width:100%;height:100%;height:100lvh}
+#back{z-index:-1}#cur{z-index:5;pointer-events:none}#dust{z-index:4;pointer-events:none}
+#bow{position:fixed;z-index:6;left:50%;top:29%;transform:translateX(-50%);width:min(80vw,340px);height:42%;border:0;background:none;color:var(--ink);font:500 17px/1.45 "Invite Sans",sans-serif;cursor:pointer;padding:0;display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+#bow span{text-shadow:0 1px 8px #000,0 0 2px #000}
+#bow:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#card{max-width:480px;margin:0 auto;position:relative;padding:0 34px}
+#card::before,#card::after{content:"";position:absolute;top:min(47vw,226px);bottom:26px;width:4px;background:radial-gradient(circle,#f0cf98 1.5px,transparent 1.9px) 0 0/4px 13px}
+#card::before{left:14px}#card::after{right:14px}
+section{padding:54px 0;position:relative}
+.orn{display:block;width:210px;margin:0 auto;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--gold);color:var(--ink);background:#0a2a8f88;text-decoration:none;font-weight:500;margin-top:24px}
+.btn:hover{background:#1640b8}
+.sample{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="shut">
+<canvas id="back" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0cf"/><stop offset=".45" stop-color="#e6b878"/><stop offset="1" stop-color="#b87a42"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#5b2f14"/><stop offset=".22" stop-color="#d79a5c"/><stop offset=".4" stop-color="#ffe6b6"/><stop offset=".62" stop-color="#c98a4c"/><stop offset="1" stop-color="#4a240e"/></linearGradient>
+<radialGradient id="fire" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#ffdf8f"/><stop offset=".65" stop-color="#e88a2c"/><stop offset="1" stop-color="#7a3410"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffc878" stop-opacity=".55"/><stop offset=".4" stop-color="#ffb050" stop-opacity=".16"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient>
+<pattern id="lat" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 0 10 5 5 10 0 5zM0 0 10 10M10 0 0 10" fill="none" stroke="#6b3412" stroke-width="1"/></pattern>
+<pattern id="star" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 3l3 6.8 7-2.8-2.800 7L27 17l-6.800 3 2.800 7-7-2.800L13 31l-3-6.800L3 27l2.800-7L-1 17l6.800-3L3 7l7 2.800z" transform="translate(0 -4)" fill="none" stroke="#e6b878" stroke-width=".7"/></pattern>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="240"><rect width="480" height="240" fill="url(#fd)"/></mask>
+<symbol id="lamp" viewBox="-50 0 100 210" overflow="visible">
+ <circle cy="112" r="105" fill="url(#halo)"/>
+ <circle cy="7" r="5.500" fill="none" stroke="url(#gold)" stroke-width="2.500"/>
+ <path d="M-3 13h6l2 8h-10z" fill="url(#metal)"/>
+ <path d="M0 18C3 34 26 40 30 62H-30C-26 40-3 34 0 18z" fill="url(#metal)"/>
+ <path d="M0 24C-2 40-13 46-15 61M0 24C2 40 13 46 15 61" fill="none" stroke="#5b2f14" stroke-width="1.300"/>
+ <rect x="-35" y="61" width="70" height="7" rx="2" fill="url(#metal)"/>
+ <path d="M-31 68H31L38 100 27 146H-27L-38 100z" fill="url(#fire)"/>
+ <path d="M-31 68H31L38 100 27 146H-27L-38 100z" fill="url(#lat)" opacity=".8"/>
+ <path d="M-31 68L-38 100-27 146M31 68L38 100 27 146M-11 68L-14 100-10 146M11 68L14 100 10 146M-38 100H38" fill="none" stroke="url(#metal)" stroke-width="2.600"/>
+ <rect x="-31" y="144" width="62" height="7" rx="2" fill="url(#metal)"/>
+ <path d="M-23 151H23C20 166 6 168 0 176-6 168-20 166-23 151z" fill="url(#metal)"/>
+ <circle cy="179" r="3.500" fill="url(#gold)"/><path d="M-3 183h6l3 25H-6zM-1 183v25M2 183l1 25" fill="#d79a5c" stroke="#7a4620" stroke-width=".6"/>
+</symbol>
+<symbol id="orn" viewBox="0 0 210 40"><g fill="none" stroke="url(#gold)" stroke-width="1.600" stroke-linecap="round">
+ <path d="M105 5l4.500 10 10-4.500-4.500 10L125 25l-10 4.500 4.500 10-10-4.500L105 45l-4.500-10-10 4.500 4.500-10L85 25l10-4.500-4.500-10 10 4.500z" transform="translate(0 -5)"/>
+ <path id="o1" d="M129 20c10-14 24-12 24-3 0 7-10 7-9 0M133 22c12 10 26 8 40-2 8-5 16-5 22 0M165 25c4 8 14 7 13 0"/>
+ <path d="M81 20c-10-14-24-12-24-3 0 7 10 7 9 0M77 22c-12 10-26 8-40-2-8-5-16-5-22 0M45 25c-4 8-14 7-13 0"/></g>
+ <circle cx="105" cy="20" r="3" fill="url(#gold)"/><circle cx="202" cy="20" r="2" fill="#e6b878"/><circle cx="8" cy="20" r="2" fill="#e6b878"/></symbol>
+</defs></svg>
+
+<main id="card">
+<style>
+#snd{position:fixed;z-index:7;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,calc(50vw - 228px));width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#010821cc;color:var(--gold);padding:0;display:grid;place-items:center;cursor:pointer}
+#snd[hidden]{display:none}#snd:focus-visible{outline:2px solid var(--gold);outline-offset:3px}#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true] .off{display:none}#snd .off{display:inline}
+#hero{min-height:100svh;padding:0;margin:0 -34px;display:flex;flex-direction:column;align-items:center}
+#arch{position:absolute;top:0;left:0;width:100%;display:block}
+#lamps{width:100%;display:block;position:relative;flex:none;height:auto;max-height:46svh}
+#names{margin-top:clamp(6px,2.500svh,26px)}
+#names h1{font-style:italic;font-size:clamp(66px,20vw,96px);line-height:.98}
+#names i{display:block;font:italic 30px/1.300 Invite,Georgia,serif;color:var(--gold)}
+#hero .when{margin-top:clamp(14px,3svh,30px);font-size:17px}
+#hero .down{margin:auto 0 26px;padding-top:16px;color:var(--soft);font-size:15px}
+#hero .down svg{display:block;margin:6px auto 0}
+</style>
+<section id="hero">
+ <svg id="arch" viewBox="0 0 480 240" aria-hidden="true">
+  <path fill-rule="evenodd" d="M0 0H480V240H464C464 170 410 128 352 104 304 84 262 66 240 26 218 66 176 84 128 104 70 128 16 170 16 240H0z" fill="#010821" mask="url(#fm)"/>
+  <path fill-rule="evenodd" d="M0 0H480V240H464C464 170 410 128 352 104 304 84 262 66 240 26 218 66 176 84 128 104 70 128 16 170 16 240H0z" fill="url(#star)" opacity=".5" mask="url(#fm)"/>
+  <path d="M464 240C464 170 410 128 352 104 304 84 262 66 240 26 218 66 176 84 128 104 70 128 16 170 16 240" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M454 240C454 178 404 138 348 114 302 94 262 78 240 44 218 78 178 94 132 114 76 138 26 178 26 240" fill="none" stroke="#e6b878" stroke-width="1"/>
+ </svg>
+ <svg id="lamps" viewBox="0 0 480 400" aria-hidden="true">
+  <g data-l="0" data-o="240,44"><path d="M240 44V150" stroke="#e6b878" stroke-width="1.600" stroke-dasharray="4 2.500"/><use href="#lamp" x="173" y="146" width="134" height="238"/></g>
+  <g data-l="1" data-o="140,106"><path d="M140 111V150" stroke="#e6b878" stroke-width="1.400" stroke-dasharray="4 2.500"/><use href="#lamp" x="102" y="148" width="76" height="160"/></g>
+  <g data-l="2" data-o="340,106"><path d="M340 111V150" stroke="#e6b878" stroke-width="1.400" stroke-dasharray="4 2.500"/><use href="#lamp" x="302" y="148" width="76" height="160"/></g>
+  <g data-l="3" data-o="68,152"><path d="M68 158V214" stroke="#e6b878" stroke-width="1.200" stroke-dasharray="4 2.500"/><use href="#lamp" x="41" y="212" width="54" height="113"/></g>
+  <g data-l="4" data-o="412,152"><path d="M412 158V214" stroke="#e6b878" stroke-width="1.200" stroke-dasharray="4 2.500"/><use href="#lamp" x="385" y="212" width="54" height="113"/></g>
+ </svg>
+ <div id="names"><h1 data-h="0" data-c="groom"></h1><i data-h=".25">&amp;</i><h1 data-h=".4" data-c="bride"></h1></div>
+ <p class="when" data-h=".8" data-c="long"></p>
+ <p class="down" data-h="1.1">Scroll down<svg width="16" height="10" viewBox="0 0 16 10"><path d="M1 1l7 7 7-7" fill="none" stroke="#eac58a" stroke-width="1.800"/></svg></p>
+</section>
+
+<style>.bis{width:min(100%,330px);height:auto;display:block;margin:0 auto 14px}.verse{font:italic 25px/1.300 Invite,Georgia,serif;text-wrap:balance}.small{color:var(--soft);font-size:15px;text-wrap:balance}#card p{text-wrap:balance}.gap{margin-top:14px}</style>
+<section>
+ <div data-r><svg class="bis" role="img" aria-label="Bismillah ir-Rahman ir-Raheem" xmlns="http://www.w3.org/2000/svg" viewBox="2 -2014 6315 2342"><path transform="scale(1 -1)" fill="url(#gold)" d="M4231 1985Q4262 1928 4276 1862Q4291 1797 4324 1740Q4332 1715 4311 1715Q4298 1715 4290 1724Q4282 1733 4273 1736L4277 1597Q4292 1612 4302 1640Q4311 1667 4324 1690H4336Q4336 1645 4311 1610Q4286 1575 4277 1534L4345 569V560Q4366 566 4382 590Q4399 614 4412 636Q4450 794 4456 969Q4463 1144 4543 1289Q4552 1301 4556 1316Q4561 1332 4581 1332Q4610 1341 4610 1306Q4633 1231 4626 1148Q4620 1064 4617 984Q4614 904 4631 834Q4648 763 4720 716Q4809 678 4892 754Q4952 802 4944 876Q4937 949 4943 1016Q4930 1097 4918 1181Q4906 1265 4884 1344Q4892 1386 4901 1407Q4860 1376 4821 1416Q4795 1447 4798 1495Q4800 1543 4791 1584Q4784 1626 4804 1652Q4810 1652 4821 1618Q4827 1576 4822 1532Q4816 1488 4855 1466Q4930 1454 4903 1513Q4876 1572 4892 1614Q4914 1696 4890 1781Q4867 1866 4829 1938Q4825 1956 4846 1997H4855Q4905 1925 4927 1824Q4949 1724 4918 1639Q4933 1597 4930 1557Q4926 1517 4964 1496Q4991 1496 4998 1517Q4991 1551 4982 1596Q4972 1640 4998 1669Q5010 1612 5024 1544Q5038 1477 4981 1433Q4975 1436 4968 1432Q4962 1429 4956 1429Q4990 1312 5000 1176Q5009 1040 5032 914Q5042 853 5099 805Q5173 756 5242 818Q5220 931 5185 1049Q5150 1167 5141 1294Q5112 1338 5132 1381Q5153 1424 5166 1462H5179Q5197 1414 5219 1368Q5241 1321 5263 1277Q5251 1264 5225 1281Q5234 1142 5293 993Q5352 844 5255 712Q5216 648 5120 641Q5051 653 5015 716L4981 796Q4962 751 4945 700Q4928 649 4884 611Q4791 533 4690 577Q4557 665 4566 828Q4576 992 4564 1138Q4535 1102 4522 1053Q4510 1004 4501 957Q4472 820 4472 664Q4473 508 4353 417H4345Q4332 375 4322 332Q4313 290 4298 253Q4313 271 4340 302Q4366 334 4395 350Q4398 302 4360 268Q4323 235 4311 194Q4279 131 4259 60Q4239 -12 4265 -87Q4292 -145 4345 -172Q4486 -200 4574 -73Q4662 54 4770 131Q4845 197 4930 250Q5014 304 5116 270Q5119 294 5118 324Q5117 354 5120 379Q5138 442 5157 508Q5176 574 5242 603Q5270 615 5304 616Q5338 616 5360 594Q5394 567 5398 518Q5403 468 5408 421Q5412 374 5432 340Q5451 307 5516 312Q5582 315 5632 374Q5681 432 5723 489Q5732 489 5739 492Q5746 496 5752 493Q5764 461 5746 426Q5729 391 5765 367Q5805 333 5853 346Q5907 370 5940 428Q5972 485 6013 527Q6039 539 6039 501Q6026 459 6039 447Q6082 401 6131 417Q6165 428 6199 464Q6136 574 6038 654Q5940 735 5862 830Q5811 881 5786 944Q5760 1008 5710 1062Q5699 1120 5731 1197L5752 1201Q5793 1159 5828 1111Q5863 1063 5908 1028Q5922 999 5900 999L5879 1003Q5873 993 5891 965Q5976 866 6078 783Q6179 700 6245 590Q6260 536 6255 486Q6250 437 6241 383Q6206 332 6158 295Q6111 258 6051 274Q6010 294 5984 362Q5945 311 5902 248Q5858 186 5786 202Q5745 207 5714 261Q5705 276 5705 295Q5705 314 5702 333Q5660 279 5600 213Q5539 147 5457 173Q5381 194 5369 265Q5343 313 5354 378Q5365 442 5305 468Q5267 483 5237 465Q5207 447 5179 426Q5169 397 5179 371Q5189 345 5196 320L5293 118Q5283 83 5280 48Q5276 14 5255 -7H5246Q5205 48 5148 96Q5091 145 5019 139Q4845 107 4728 -48Q4611 -202 4463 -294Q4427 -315 4386 -306Q4344 -298 4307 -286Q4234 -235 4222 -141Q4210 -47 4222 34Q4231 91 4254 144Q4276 198 4298 249L4281 236Q4278 280 4279 330Q4280 381 4277 426Q4179 492 4132 596Q4085 699 4067 813Q4057 864 4060 919Q4063 974 4067 1028Q4078 1039 4083 1037L4096 1016Q4096 886 4130 766Q4163 647 4265 569Q4255 780 4238 1001Q4221 1222 4206 1441Q4202 1441 4199 1439Q4196 1437 4193 1437Q4186 1452 4196 1461Q4206 1470 4206 1483Q4193 1578 4198 1680Q4203 1783 4172 1875Q4184 1903 4194 1932Q4204 1960 4227 1989ZM5310 1972Q5303 1959 5306 1940Q5309 1922 5297 1913Q5284 1913 5274 1924Q5264 1936 5255 1943L5246 1934Q5230 1877 5241 1809Q5252 1741 5234 1694Q5195 1735 5170 1804Q5146 1872 5074 1875Q5054 1890 5060 1915Q5066 1940 5069 1960Q5091 1994 5110 1961Q5128 1928 5154 1922Q5169 1896 5183 1870Q5197 1845 5213 1820Q5216 1871 5219 1922Q5222 1973 5251 2014Q5294 2014 5310 1972ZM560 1799Q592 1748 628 1700Q664 1652 700 1601Q718 1649 726 1702Q734 1756 775 1791Q800 1803 813 1778Q826 1754 839 1745Q839 1703 822 1686Q813 1682 788 1711L780 1698L763 1711Q734 1666 732 1612Q731 1559 716 1509L708 1504Q669 1545 638 1590Q607 1636 573 1681L565 1660Q539 1701 484 1717Q429 1733 455 1799Q455 1868 498 1846Q541 1824 560 1799ZM5440 2014Q5465 1932 5492 1856Q5518 1780 5537 1698Q5531 1685 5520 1691Q5509 1697 5503 1694L5499 1702L5487 1690Q5505 1465 5539 1252Q5573 1038 5609 830Q5624 738 5620 642Q5615 547 5571 472Q5571 469 5564 467Q5558 465 5558 468Q5573 645 5532 808Q5492 970 5474 1138Q5435 1324 5426 1520Q5417 1715 5385 1905Q5394 1929 5405 1959Q5416 1989 5432 2014ZM1188 1652Q1311 1689 1432 1742Q1554 1795 1677 1833Q1686 1817 1674 1802Q1663 1788 1660 1770Q1546 1725 1430 1679Q1314 1633 1197 1589Q1187 1576 1184 1556Q1180 1535 1171 1517Q1159 1526 1164 1544Q1168 1563 1159 1576Q1023 1519 890 1467Q758 1415 632 1340Q670 1301 717 1278Q764 1254 809 1226Q819 1206 801 1167L784 1159Q733 1190 680 1218Q627 1246 586 1294Q572 1344 607 1386Q651 1424 702 1443Q754 1462 805 1488L1150 1631Q1141 1684 1108 1724Q1074 1764 1037 1799Q1033 1818 1040 1834Q1046 1850 1049 1863Q1167 1799 1188 1652ZM3890 1955Q3921 1886 3934 1808Q3947 1729 3982 1660Q3987 1638 3961 1627Q3948 1620 3932 1647Q3916 1674 3919 1627Q3919 1563 3927 1538Q3936 1550 3942 1565Q3948 1580 3961 1593L3974 1584Q3974 1556 3956 1532Q3939 1507 3927 1479Q3943 1239 3968 1004Q3994 768 4020 531Q4014 442 3989 360Q3964 278 3898 228Q3778 195 3650 174Q3523 153 3422 72Q3333 6 3254 -78Q3175 -163 3106 -252Q3029 -334 2925 -302Q2874 -280 2854 -230Q2834 -179 2828 -125Q2815 54 2908 190Q3001 327 3093 464Q2906 416 2732 335Q2558 254 2423 93Q2315 -10 2222 -154Q2128 -297 1964 -269Q1925 -259 1898 -224Q1870 -189 1858 -155Q1826 34 1902 192Q1978 350 2086 493L2124 560Q2117 652 2118 746Q2118 840 2103 923Q1982 892 1905 851Q1949 535 1766 299Q1753 257 1732 206Q1710 155 1749 114Q1774 85 1783 122Q1783 149 1799 139Q1802 110 1798 80Q1795 49 1770 34Q1730 27 1707 76Q1687 129 1702 182Q1716 236 1732 287Q1549 201 1343 159Q1137 117 999 -75Q929 -153 860 -254Q790 -354 670 -319Q628 -310 603 -269Q578 -228 569 -184Q556 -46 596 80Q637 205 704 316Q735 357 764 400Q792 444 830 476Q861 447 893 416Q925 386 961 371Q982 386 993 423Q1004 460 1032 438L1121 371L1058 253Q1032 259 1006 283Q981 307 957 320Q931 307 923 270Q915 234 881 253Q810 299 780 346Q648 175 607 -16Q594 -93 649 -155Q674 -176 702 -180Q730 -184 759 -184Q888 -121 966 12Q1045 145 1171 215Q1303 309 1464 334Q1625 358 1761 434Q1853 468 1838 561Q1823 654 1833 733Q1830 752 1830 773Q1831 794 1825 813Q1711 788 1584 722Q1457 656 1340 754Q1286 805 1268 869Q1249 933 1243 1003Q1236 1035 1205 1045Q1167 1045 1139 1021Q1111 997 1096 969Q1102 864 1154 779Q1205 694 1243 603Q1237 567 1234 532Q1230 497 1205 472Q1173 500 1152 540Q1130 579 1096 611Q990 721 868 687Q760 655 678 564Q596 472 514 388Q425 292 333 186Q241 80 105 131Q36 181 14 272Q-7 362 8 451Q40 593 122 718Q205 842 316 931Q325 934 324 922Q323 909 320 906Q244 811 168 711Q92 611 55 497Q39 452 43 396Q47 341 76 303Q107 265 152 256Q198 248 240 261Q354 321 438 440Q521 558 619 653Q704 741 810 802Q917 863 1037 822Q1040 919 1068 1028Q1095 1136 1197 1184Q1212 1193 1228 1185Q1244 1177 1260 1171Q1291 1143 1290 1096Q1289 1049 1302 1011Q1311 960 1348 912Q1386 863 1437 851Q1541 832 1634 868Q1727 905 1816 944L1808 1058Q1738 1073 1670 1100Q1601 1126 1525 1129Q1522 1100 1514 1066Q1505 1031 1521 1003Q1537 978 1559 986Q1568 1007 1572 1007H1584Q1578 981 1580 954Q1583 926 1555 914Q1515 907 1500 952Q1484 993 1491 1036Q1498 1079 1504 1121Q1479 1127 1456 1114Q1433 1100 1412 1100Q1402 1134 1414 1170Q1427 1207 1437 1239Q1525 1296 1620 1262Q1715 1228 1804 1209Q1807 1231 1804 1256Q1800 1280 1804 1302L1783 1306Q1775 1317 1804 1344Q1788 1439 1797 1540Q1806 1640 1778 1732Q1789 1794 1837 1858H1846Q1877 1776 1895 1692Q1913 1607 1938 1525Q1942 1514 1934 1504Q1953 1504 1953 1490Q1953 1475 1947 1466Q1940 1438 1917 1414Q1894 1391 1875 1370L1879 1193Q1978 1155 2094 1142V1235L2056 1214Q2053 1235 2070 1250Q2088 1266 2094 1285Q2087 1451 2107 1601L2094 1715Q2106 1743 2116 1773Q2127 1803 2149 1829L2158 1825Q2179 1749 2200 1670Q2221 1590 2221 1509Q2204 1500 2195 1500Q2187 1517 2183 1517L2179 1403Q2194 1409 2202 1434Q2210 1460 2229 1454Q2223 1425 2207 1398Q2191 1372 2179 1344L2187 1138Q2250 1118 2322 1116Q2394 1115 2461 1100Q2447 1027 2415 969Q2319 974 2195 961Q2183 748 2203 524Q2223 301 2132 118Q2120 106 2115 110Q2109 147 2118 186Q2128 224 2128 265Q2128 319 2128 368Q2127 417 2124 468Q2041 366 1976 258Q1910 151 1892 25Q1892 -88 1972 -125Q2123 -153 2212 -15Q2300 123 2402 215Q2534 373 2696 451Q2859 529 3030 586Q2973 643 2912 712Q2850 782 2882 881Q2889 967 2975 999Q3164 1049 3353 1016Q3542 983 3725 948Q3763 930 3767 910Q3748 865 3738 817Q3727 769 3683 737Q3588 677 3485 628Q3382 580 3274 539Q3271 527 3282 516Q3293 505 3300 493Q3306 436 3304 374Q3301 312 3257 278Q3237 266 3198 287Q3169 318 3156 352Q3143 387 3131 426L3123 438Q3056 321 2962 212Q2867 102 2870 -45Q2875 -112 2933 -155Q3053 -205 3122 -92Q3192 20 3274 80Q3465 269 3700 324Q3766 343 3840 342Q3915 342 3957 409L3873 1214Q3873 1251 3871 1292Q3869 1334 3860 1370Q3844 1360 3828 1328Q3812 1297 3784 1306V1327L3860 1437Q3850 1538 3852 1644Q3853 1749 3835 1842L3877 1955ZM4661 1757Q4674 1692 4648 1660Q4642 1641 4622 1640Q4601 1638 4589 1648Q4553 1673 4538 1673Q4497 1631 4458 1580Q4419 1530 4366 1509L4353 1525L4488 1681Q4459 1703 4458 1734Q4458 1766 4458 1795Q4471 1839 4492 1879Q4492 1898 4492 1919Q4492 1940 4505 1960Q4574 1950 4608 1882Q4641 1814 4661 1757ZM4551 1825Q4539 1850 4509 1850Q4492 1833 4492 1770Q4502 1734 4526 1740Q4555 1785 4551 1825ZM4627 1698Q4619 1759 4593 1791L4572 1728Q4587 1728 4599 1713Q4611 1698 4627 1698ZM1639 1639Q1642 1579 1662 1512Q1683 1446 1627 1399Q1592 1385 1555 1416Q1542 1390 1520 1366Q1498 1343 1466 1340Q1426 1340 1412 1386Q1412 1437 1402 1490Q1391 1543 1420 1584Q1435 1587 1436 1574Q1438 1560 1441 1551Q1447 1515 1436 1470Q1426 1424 1471 1412Q1502 1405 1534 1445Q1534 1489 1526 1536Q1517 1584 1542 1622Q1564 1625 1557 1605Q1550 1585 1559 1576Q1562 1547 1565 1514Q1568 1482 1597 1466Q1597 1466 1627 1466Q1627 1507 1613 1558Q1599 1608 1631 1643ZM5339 1424Q5339 1396 5326 1378Q5323 1399 5320 1424Q5316 1449 5310 1475Q5313 1529 5261 1558Q5209 1586 5251 1643Q5307 1615 5322 1551Q5336 1487 5339 1424ZM1930 1492Q1904 1485 1900 1509Q1897 1533 1875 1530Q1866 1504 1874 1475Q1881 1446 1875 1424ZM1214 1420Q1207 1363 1160 1332Q1112 1300 1075 1268Q1042 1249 1010 1226Q977 1203 940 1209L952 1226Q996 1251 1040 1284Q1083 1316 1125 1348L1121 1353Q1041 1353 952 1332Q929 1337 952 1374Q974 1405 1008 1407Q1043 1409 1079 1416Q1107 1416 1144 1415Q1181 1414 1214 1420ZM4433 1193Q4424 1182 4420 1184Q4426 1238 4415 1296Q4404 1354 4370 1399Q4373 1411 4376 1432Q4378 1452 4391 1458Q4438 1413 4446 1334Q4455 1256 4433 1193ZM3708 1327Q3714 1273 3738 1211Q3763 1149 3713 1108Q3680 1090 3654 1104L3637 1121Q3621 1105 3610 1088Q3599 1072 3578 1066Q3528 1066 3510 1125Q3519 1166 3499 1214Q3479 1263 3527 1285Q3552 1247 3542 1193Q3531 1139 3595 1142Q3622 1163 3610 1194Q3597 1224 3603 1256Q3609 1265 3610 1278Q3612 1292 3628 1289Q3640 1270 3640 1244Q3640 1218 3649 1197Q3671 1153 3700 1167L3708 1176Q3699 1210 3687 1252Q3675 1295 3704 1327ZM927 1155Q927 1113 910 1065Q893 1017 944 999Q950 1005 952 1022Q953 1038 969 1032Q975 1013 969 990Q963 966 957 948Q950 921 910 931Q867 975 881 1032Q884 1067 892 1101Q901 1135 927 1155ZM4724 1268Q4843 1155 4829 969Q4820 944 4814 914Q4808 883 4783 868Q4814 931 4802 1006Q4790 1080 4762 1134Q4743 1168 4708 1198Q4672 1229 4707 1277ZM535 1007Q563 972 580 932Q597 893 619 855Q625 915 632 978Q638 1040 683 1079Q704 1076 722 1058Q741 1039 754 1024Q754 973 733 957Q717 966 702 986Q688 1007 670 1007Q648 947 651 878Q654 810 632 750Q628 746 619 746Q597 780 583 817Q569 854 548 889Q529 857 500 824Q472 792 434 792L421 809Q449 834 488 864Q526 893 514 944Q492 972 453 980Q414 989 405 1037Q405 1078 426 1112Q460 1100 484 1068Q509 1035 535 1007ZM5360 1260Q5357 1215 5338 1166Q5319 1117 5364 1083Q5389 1070 5389 1102Q5389 1134 5402 1100Q5399 1081 5399 1054Q5399 1028 5377 1016Q5361 1009 5342 1023Q5324 1037 5318 1053Q5305 1110 5319 1163Q5333 1216 5356 1264ZM2575 1079Q2587 1031 2555 980Q2523 929 2583 898Q2592 898 2596 908Q2600 919 2613 910Q2616 888 2613 864Q2610 840 2592 834Q2557 820 2528 868Q2502 990 2575 1079ZM1896 982 1964 1016 1892 1032ZM2735 1016Q2785 939 2806 840Q2827 741 2790 653Q2790 654 2781 645L2777 649Q2795 812 2710 952Q2710 1007 2735 1016ZM2330 872Q2333 824 2302 764Q2271 703 2335 666Q2362 653 2362 688Q2362 724 2381 687Q2374 661 2372 634Q2371 607 2343 598Q2302 583 2276 641Q2259 701 2274 762Q2290 824 2322 872ZM3620 826Q3496 841 3374 864Q3251 887 3131 881Q3083 871 3036 870Q2988 868 2954 843Q2995 763 3064 726Q3134 690 3194 636Q3301 680 3411 720Q3521 759 3620 826ZM341 780Q319 720 286 658Q253 596 282 527Q302 496 324 518Q330 530 334 553Q339 576 358 573Q364 547 358 524Q352 502 346 480Q313 431 278 447Q228 471 236 544Q245 613 264 676Q283 739 337 784ZM2027 796Q2021 748 1990 688Q1959 628 2023 590Q2044 584 2042 604Q2041 625 2061 619Q2061 594 2054 564Q2047 535 2023 523Q1997 513 1982 536Q1966 558 1960 577Q1945 702 2027 796ZM5415 893Q5415 858 5399 826Q5383 793 5402 759Q5423 730 5444 742Q5447 745 5450 754Q5452 763 5461 763Q5461 743 5458 716Q5456 688 5444 670Q5397 663 5381 708Q5351 807 5415 893ZM2655 662Q2648 626 2628 598Q2609 570 2600 535Q2527 564 2490 607Q2493 641 2509 672Q2525 703 2541 729ZM1745 683 1732 632Q1633 584 1536 534Q1438 484 1340 434Q1334 449 1342 467Q1349 485 1353 501Q1543 604 1740 687ZM3738 624Q3741 582 3716 550Q3690 519 3675 485Q3699 456 3734 457Q3768 458 3797 455Q3800 434 3759 405Q3740 392 3712 393Q3683 394 3662 400Q3621 434 3641 472Q3644 503 3666 528Q3687 553 3700 582Q3681 600 3659 587Q3637 574 3616 577Q3612 596 3621 610Q3630 624 3637 641Q3658 647 3693 658Q3728 668 3738 624ZM5912 704Q5905 672 5870 653Q5828 631 5792 599Q5755 567 5714 552L5706 560Q5730 582 5760 602Q5790 623 5815 649Q5790 652 5764 645Q5739 638 5714 632Q5732 701 5798 706Q5864 710 5912 704ZM4985 657Q4994 606 4972 540Q4950 474 5010 442Q5032 439 5033 462Q5034 485 5057 476Q5066 457 5058 436Q5051 415 5048 400Q5035 359 4985 379Q4947 404 4946 452Q4944 499 4947 544Q4956 572 4962 604Q4969 635 4985 657ZM4555 636Q4561 601 4544 559Q4526 517 4568 501Q4583 498 4584 516Q4586 534 4602 531Q4611 508 4604 486Q4596 465 4593 447Q4571 423 4534 438Q4502 485 4518 540Q4535 595 4551 636ZM3447 556Q3447 505 3421 456Q3395 406 3443 362Q3471 353 3476 390Q3481 428 3493 388Q3493 319 3447 291Q3428 284 3414 300Q3401 317 3392 333Q3379 396 3397 454Q3415 511 3447 556ZM2318 501Q2327 447 2302 397Q2276 347 2318 303Q2336 297 2340 335Q2343 373 2368 329Q2375 258 2330 236Q2318 216 2292 240Q2254 281 2266 339Q2279 397 2288 442Q2294 458 2300 475Q2305 492 2318 501ZM4812 472Q4827 396 4766 386Q4704 375 4673 337L4437 198Q4421 204 4424 224Q4426 244 4429 257L4450 274Q4541 315 4629 374Q4717 433 4812 472ZM4121 400Q4121 352 4098 298Q4074 243 4125 202Q4141 199 4144 236Q4147 272 4163 228Q4157 202 4157 172Q4157 141 4125 135Q4091 128 4075 173Q4051 291 4117 409ZM438 88Q430 51 451 25Q459 17 472 17Q481 23 481 39Q481 55 497 55Q512 35 506 11Q499 -13 493 -33Q478 -63 442 -50Q402 -26 409 42Q415 179 489 253Q489 208 465 170Q441 132 438 88ZM818 257Q811 194 772 129Q733 64 796 4Q826 -3 826 29Q826 46 834 55H847Q850 23 842 -12Q834 -46 809 -62Q765 -75 742 -24Q722 54 747 126Q772 197 813 257ZM3101 299Q3098 248 3078 189Q3059 130 3110 93Q3128 89 3130 107Q3131 125 3144 135Q3156 119 3148 94Q3139 68 3139 46Q3113 9 3080 29Q3052 54 3053 92Q3054 130 3051 169Q3060 203 3069 239Q3078 275 3097 308ZM2832 257 2815 202Q2755 154 2689 116Q2623 78 2566 34Q2550 49 2559 68Q2568 88 2575 101Q2635 145 2697 184Q2759 222 2819 270Q2832 281 2832 257ZM2035 236Q2041 188 2015 140Q1989 93 2040 59Q2052 49 2065 68Q2078 87 2082 59Q2075 40 2072 16Q2068 -8 2044 -12Q2025 -15 2008 2Q1992 18 1989 34Q1970 143 2031 244ZM4656 303Q4640 291 4635 266Q4630 241 4627 219Q4610 142 4665 118Q4686 111 4703 135Q4721 182 4711 206Q4707 208 4694 185Q4681 181 4661 202Q4641 224 4650 251Q4659 278 4656 303ZM4475 25Q4497 9 4510 40Q4524 70 4530 29Q4524 10 4521 -12Q4518 -35 4496 -41Q4483 -50 4472 -45Q4462 -40 4450 -37Q4418 6 4424 67Q4431 128 4450 173Q4459 141 4446 94Q4433 47 4475 25ZM6216 101Q6192 43 6144 -12Q6115 -3 6096 23Q6077 49 6056 72Q6066 127 6119 194Q6164 159 6216 101ZM5904 131Q5887 32 5828 0Q5789 25 5768 -25Q5746 -75 5702 -41Q5679 -19 5660 -6Q5641 8 5613 -7Q5559 -45 5501 -76Q5443 -107 5377 -92V-83Q5462 -77 5526 -11Q5589 55 5672 67Q5697 67 5712 38Q5727 9 5756 25Q5781 37 5780 68Q5779 99 5811 93Q5820 63 5836 63Q5864 69 5868 101Q5871 133 5900 139ZM5112 29Q5108 13 5102 -6Q5095 -25 5074 -28Q5017 -56 4960 -90Q4904 -125 4850 -151Q4837 -124 4859 -96Q4922 -64 4982 -26Q5041 13 5107 42ZM6317 17 6296 -33Q6220 -80 6140 -114Q6059 -149 5984 -197Q5972 -182 5984 -146L6005 -125Q6083 -90 6160 -51Q6236 -12 6313 21Z"/></svg></div>
+ <p data-r class="small">In the name of Allah, the Most Gracious, the Most Merciful</p>
+ <svg data-r class="orn" style="margin:34px auto" height="40"><use href="#orn"/></svg>
+ <p data-r class="verse">And among His signs is that He created for you spouses from among yourselves, so that you may find peace in them, and He placed between you love and mercy.</p>
+ <p data-r class="small gap">Surah Ar-Rum, 30:21</p>
+</section>
+
+<style>.host{font:27px/1.200 Invite,Georgia,serif;margin-top:20px}.pair{font:italic 54px/1 Invite,Georgia,serif;color:#ffe2b0;margin-top:20px}</style>
+<section>
+ <svg data-r class="orn" height="40"><use href="#orn"/></svg>
+ <h2 data-r style="margin-top:34px">Assalamu Alaikum</h2>
+ <p data-r class="host" data-c="brideParents"></p>
+ <p data-r class="gap">request the honour of your presence and your duas at the Nikah of their daughter</p>
+ <p data-r class="pair" data-c="bride"></p>
+ <p data-r class="gap">with</p>
+ <p data-r class="pair" style="margin-top:8px" data-c="groom"></p>
+ <p data-r class="gap">son of <span data-c="groomParents"></span></p>
+</section>
+
+<style>
+#prog ul{list-style:none;margin:26px auto 0;padding:0;max-width:330px;text-align:left}
+#prog li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:13px 0;border-bottom:1px solid #eac58a44;align-items:baseline}
+#prog time{font:27px/1 Invite,Georgia,serif;color:var(--gold);white-space:nowrap}#prog b{font-weight:500;font-size:18px;display:block;line-height:1.300}
+#prog h3{font:italic 25px/1.200 Invite,Georgia,serif;margin:30px 0 0;font-weight:400}
+</style>
+<section id="prog">
+ <svg data-r class="orn" height="40"><use href="#orn"/></svg>
+ <h2 data-r style="margin-top:34px">Programme</h2>
+ <div id="days"></div>
+</section>
+
+<style>.row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:24px}.row .btn{margin:0;min-width:236px}#masjid{width:100%;display:block;margin:0 auto 22px;overflow:visible}</style>
+<section>
+ <svg data-r id="masjid" viewBox="0 0 412 190" aria-hidden="true">
+  <circle cx="206" cy="120" r="150" fill="url(#halo)" opacity=".5"/>
+  <g fill="#04124a" stroke="url(#gold)" stroke-width="1.800" stroke-linejoin="round">
+   <path d="M56 188V62h-5v-6h5V40q0-10 8-18 8 8 8 18v16h5v6h-5v126zM340 188V62h-5v-6h5V40q0-10 8-18 8 8 8 18v16h5v6h-5v126z"/>
+   <path d="M84 188v-54h70v54zM258 188v-54h70v54z"/><path d="M92 134c-8-22 10-30 27-44 17 14 35 22 27 44zM266 134c-8-22 10-30 27-44 17 14 35 22 27 44z"/>
+   <path d="M142 188v-78h128v78z"/><path d="M152 110c-20-38 22-54 54-84 32 30 74 46 54 84z"/><path d="M148 100h116v10H148z"/></g>
+  <g fill="url(#fire)" stroke="#e6b878" stroke-width="1.200"><path d="M184 188v-34q0-14 22-28 22 14 22 28v34z"/><path d="M152 188v-26q0-9 9-15 9 6 9 15v26zM242 188v-26q0-9 9-15 9 6 9 15v26zM110 188v-22q0-8 9-13 9 5 9 13v22zM284 188v-22q0-8 9-13 9 5 9 13v22z"/></g>
+  <g fill="none" stroke="url(#gold)" stroke-width="1.800"><path d="M206 26V16M119 90v-7M293 90v-7M64 22v-7M348 22v-7M30 188.500H382"/></g>
+  <path d="M209.500 2.500a7 7 0 1 0 3 11 6 6 0 1 1-3-11z" fill="#f3d9a4"/>
+ </svg>
+ <h2 data-r data-c="venue"></h2>
+ <p data-r class="gap"><span data-c="address"></span></p>
+ <div data-r class="nofilm row"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" id="gc" target="_blank" rel="noopener">Add to calendar</a></div>
+</section>
+
+<style>#dress div{display:flex;justify-content:center;gap:10px;margin-top:24px}#dress span{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 -10px 16px #0005,inset 0 5px 9px #fff4,0 0 0 1px #eac58a88}
+#left{display:flex;justify-content:center;gap:22px;margin-top:22px}#left b{display:block;font:52px/1 Invite,Georgia,serif;color:#ffe2b0;min-width:62px;font-variant-numeric:tabular-nums}</style>
+<section id="dress">
+ <svg data-r class="orn" height="40"><use href="#orn"/></svg>
+ <h2 data-r style="margin-top:34px">Dress code</h2>
+ <p data-r class="gap">Modest, festive and elegant. We would love to see you in the colours of our day.</p>
+ <div data-r aria-label="Royal blue, sapphire, sky, gold and ivory" role="img"><span style="background:#0a1f6b"></span><span style="background:#1c4bd0"></span><span style="background:#8fb0ee"></span><span style="background:#d9a45f"></span><span style="background:#f6ead2"></span></div>
+</section>
+<section class="nofilm">
+ <h2 data-r>Counting the days</h2>
+ <div data-r id="left"><div><b id="cd">0</b>days</div><div><b id="ch">0</b>hours</div><div><b id="cm">0</b>minutes</div></div>
+</section>
+
+<style>
+form{display:grid;gap:20px;max-width:330px;margin:26px auto 0;text-align:left}
+label{display:block;font-size:15px;color:var(--soft)}
+input,select{width:100%;height:48px;margin-top:4px;background:#04124a99;border:0;border-bottom:1px solid var(--gold);color:var(--ink);font:16px "Invite Sans",sans-serif;padding:0 12px;border-radius:0}
+form .btn{margin-top:4px}#msg{text-align:center;color:var(--soft);font-size:15px;min-height:24px}
+</style>
+<section class="nofilm">
+ <svg data-r class="orn" height="40"><use href="#orn"/></svg>
+ <h2 data-r style="margin-top:34px">Will you join us?</h2>
+ <p data-r class="gap">Please reply by <span data-c="replyBy"></span></p>
+ <form data-r id="rsvp"><label>Your name<input id="gname" autocomplete="name" maxlength="80"></label>
+  <label>Attending<select id="gyes"><option>Yes, in sha Allah</option><option>Sorry, unable to attend</option></select></label>
+  <label>Number of guests<select id="gnum"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></label>
+  <a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/917078662106">Reply on WhatsApp</a><p id="msg" role="status"></p></form>
+</section>
+
+<section style="padding-bottom:80px">
+ <svg data-r class="orn" height="40"><use href="#orn"/></svg>
+ <p data-r class="verse" style="margin-top:34px">Bārakallāhu laka wa bāraka ‘alayka wa jama‘a baynakumā fī khayr</p>
+ <p data-r class="small gap">May Allah bless you, shower His blessings upon you, and unite you both in goodness.</p>
+ <p data-r class="pair" style="margin-top:34px"><span data-c="groom"></span> &amp; <span data-c="bride"></span></p>
+ <p data-r class="gap">Your presence and duas will be our greatest gift</p>
+</section>
+</main>
+<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="cur" aria-hidden="true"></canvas>
+<button id="bow" type="button"><span>Tap the bow<br>to open your invitation</span></button>
+
+<button id="snd" type="button" aria-label="Mute music" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+
+<script>
+/* ---------- Change the details here ---------- */
+const CARD={
+ groom:'Ayaan', bride:'Zoya',
+ brideParents:'Mr. & Mrs. Imran Siddiqui', groomParents:'Mr. & Mrs. Farhan Khan',
+ date:'2027-11-14', start:'11:00', end:'16:00', offset:'+05:30', zone:'Asia/Kolkata',
+ venue:'Noor Banquet Hall', address:'Civil Lines, New Delhi',
+ replyBy:'31 October 2027',
+ whatsapp:'917078662106',   // RSVP messages come to this number
+ days:[
+  {day:'Sunday, 14 November',list:[['11:00 am','Arrival of guests'],['11:30 am','Nikah ceremony'],['1:30 pm','Lunch'],['4:00 pm','Rukhsati']]},
+  {day:'Monday, 15 November',list:[['8:00 pm','Walima dinner']]}]
+};
+/* --------------------------------------------- */
+</script>
+<script>
+/* Velvet curtains, silk sash and bow, drawn as lit cloth in WebGL. Everything is a function of t (seconds after the tap). */
+const Cloth = (() => {
+  const VS = `attribute vec4 a;attribute float z;uniform vec2 R;varying vec2 uv;varying float h;
+  void main(){uv=a.zw;h=z;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);}`;
+  const FS = `#extension GL_OES_standard_derivatives : enable
+  precision highp float;varying vec2 uv;varying float h;uniform vec2 R;uniform int K;uniform float S,A,N,T,G,seed;
+  uniform vec3 deep,mid,lite;
+  float H(vec2 p){
+    if(K==0){float x=p.x*N+seed+.10*sin(p.y*2.6+p.x*9.)+.05*sin(p.y*5.+p.x*23.);
+      return A*(.62*sin(6.2832*x)+.30*sin(6.2832*x*1.618+1.)+.16*sin(6.2832*x*2.71+p.y*1.5));}
+    if(K==1){float q=pow(p.y,.85);return A*(.8*sin(6.2832*(q*N+.12*sin(p.x*3.14)))+.25*sin(6.2832*(q*N*2.3+p.x)));}
+    if(K==2){float f=1.-p.x;float s=p.y-.5;return A*(f*(1.1*cos(s*N)+.4*sin(s*N*1.9+seed))+.35*sin(p.x*5.+s*3.+seed));}
+    if(K==3){return A*(.7*sin(p.y*N+p.x*2.+seed)+.35*sin(p.y*N*1.8-p.x*4.));}
+    if(K==4){return A*sin(6.2832*(p.x*N+p.y*.55))*.55+A*2.2*sqrt(max(0.,1.-pow(2.*p.y-1.,2.)));}
+    return 0.;}
+  void main(){
+    vec2 dx=dFdx(uv),dy=dFdy(uv);
+    if(K==5){float e=smoothstep(0.,.35,uv.y)*smoothstep(0.,.35,1.-uv.y)*smoothstep(0.,.1,1.-uv.x);gl_FragColor=vec4(0.,0.,0.,e*A);return;}
+    float c=H(uv);
+    vec3 n=normalize(vec3(-(H(uv+dx)-c+dFdx(h)),(H(uv+dy)-c+dFdy(h)),1.));
+    vec3 L=normalize(vec3(-.42,-.40,.80));float d=max(dot(n,L),0.);
+    vec3 V=normalize(vec3(0.,0.,1.));float sp=max(dot(n,normalize(L+V)),0.);
+    float oc=clamp(c/max(A,.0001)*.5+.5,0.,1.);vec3 col;
+    vec2 q=gl_FragCoord.xy/R;
+    float gr=fract(sin(dot(floor(gl_FragCoord.xy*.7),vec2(12.99,78.23)))*43758.5)-.5;
+    if(K<=1){
+      float rim=pow(1.-n.z,1.6);
+      col=mix(deep,mid,smoothstep(.25,1.,d)*(.25+.75*oc));
+      col+=lite*(pow(sp,9.)*.50*oc+rim*.26*d*oc);
+      col*=.72+.55*exp(-pow((q.y-.56)/.42,2.))*(1.-.35*abs(q.x-.5)*2.);
+      col*=1.+gr*.16;
+      if(K==0&&G<0.)col*=smoothstep(0.,.05,1.-uv.x)*.5+.5;
+      if(K==1)col*=.45+.55*smoothstep(0.,.45,uv.y);
+    }else if(K==4){
+      col=mix(vec3(.17,.075,.03),vec3(.86,.60,.33),pow(d,1.7));col+=vec3(1.,.86,.62)*pow(sp,22.)*.9;
+    }else{
+      col=mix(deep*1.6,mid*1.25,smoothstep(.15,1.,d));
+      col+=lite*(pow(sp,7.)*.42+pow(sp,34.)*.55);
+      float e=min(uv.y,1.-uv.y);float w=fwidth(uv.y);
+      float pipe=1.-smoothstep(w*1.0,w*2.6,abs(e-w*2.2));col=mix(col,vec3(.93,.80,.60),pipe*.62);
+      if(K==2)col*=.42+.58*smoothstep(0.,.34,uv.x);
+    }
+    if(K==0&&G>0.){ /* backdrop: pools of stage light */
+      float y=q.y+T;float b=exp(-pow((fract(y*.62+.12)-.5)/.21,2.));
+      col*=mix(.10,G,b);}
+    gl_FragColor=vec4(col,1.);}`;
+  const U = ['R','K','S','A','N','T','G','seed','deep','mid','lite'];
+  const PAL = { deep:[.003,.010,.062], mid:[.015,.092,.540], lite:[.30,.52,1.0] };
+
+  function make(cv) {
+    const gl = cv.getContext('webgl', { antialias:true, alpha:true, premultipliedAlpha:false, preserveDrawingBuffer:true });
+    if (!gl || !gl.getExtension('OES_standard_derivatives')) return null;
+    const P = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+      const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(o)); return null; }
+      gl.attachShader(P, o);
+    }
+    gl.linkProgram(P); gl.useProgram(P);
+    const u = {}; U.forEach(k => u[k] = gl.getUniformLocation(P, k));
+    const la = gl.getAttribLocation(P, 'a'), lz = gl.getAttribLocation(P, 'z');
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.enableVertexAttribArray(la); gl.enableVertexAttribArray(lz);
+    gl.vertexAttribPointer(la, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(lz, 1, gl.FLOAT, false, 20, 16);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const idx = {};
+    function mesh(nu, nv) {
+      const k = nu + '_' + nv; if (idx[k]) return idx[k];
+      const a = []; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const p = i*(nv+1)+j, q = p+nv+1; a.push(p,q,p+1, p+1,q,q+1); }
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(a), gl.STATIC_DRAW);
+      return idx[k] = { b, n:a.length, d:new Float32Array((nu+1)*(nv+1)*5) };
+    }
+    const g = { gl, W:0, H:0, S:0,
+      size(w, h) { cv.width = w; cv.height = h; g.W = w; g.H = h; g.S = Math.min(w, h*.56); gl.viewport(0,0,w,h); },
+      clear() { gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); },
+      patch(kind, f, nu, nv, o = {}) {
+        const m = mesh(nu, nv), d = m.d; let c = 0;
+        for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+          const p = f(i/nu, j/nv); d[c++] = p[0]; d[c++] = p[1]; d[c++] = i/nu; d[c++] = j/nv; d[c++] = p[2] || 0; }
+        gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.b);
+        gl.uniform2f(u.R, g.W, g.H); gl.uniform1i(u.K, kind); gl.uniform1f(u.S, g.S);
+        gl.uniform1f(u.A, o.A ?? 1); gl.uniform1f(u.N, o.N ?? 1); gl.uniform1f(u.T, o.T ?? 0); gl.uniform1f(u.G, o.G ?? 0); gl.uniform1f(u.seed, o.seed ?? 0);
+        gl.uniform3fv(u.deep, PAL.deep); gl.uniform3fv(u.mid, PAL.mid); gl.uniform3fv(u.lite, PAL.lite);
+        gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+      } };
+    return g;
+  }
+
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b-a)*k;
+  const ss = (a, b, x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); };
+  const io = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+
+  /* t < 0: closed and idle (idle = running clock for a slight sway) */
+  function scene(g, t, idle) {
+    const { W, H, S } = g, cx = W/2; g.clear();
+    if (t > 5) return;
+    const opn = v => io((t - 2.0 - .75*ss(0, .8, v)) / 1.9);
+    // main panels
+    for (const s of [-1, 1]) {
+      const N = Math.max(5, Math.round(W/2/S*11));
+      const o1 = opn(.5);
+      g.patch(0, (a, v) => {
+        const o = opn(v), y = v*H*1.02;
+        const out = -W/2 - .10*S - o*.16*S, inn = mix(.012*S, -W/2 - .09*S, o) + Math.sin(v*7 + idle*.9)*.003*S*(1-o) - Math.sin(v*3.14)*.10*S*o*(1-o)*4*.5;
+        return [cx - s*0 + (s < 0 ? 1 : -1)*mix(out, inn, a), y, 0];
+      }, 44, 34, { A:S*.0165*mix(1, .75, o1), N, seed: s < 0 ? 0 : .37, G:-1 });
+    }
+    // swags and side falls
+    const slide = io((t - 2.1)/2.0)*(W/2 + .25*S);
+    for (const s of [-1, 1]) {
+      const X = x => cx + s*x + s*slide;
+      const e0 = W/2 + .02*S, yb = .37*S*1.45, xi = W/2 - .27*S;
+      const jab = v => mix(xi, e0 + .02*S, Math.pow(v, 1.9)) + .02*S*Math.sin(v*3);
+      g.patch(5, (a, v) => [X(mix(e0+.2*S, jab(a), v*1.0) - .05*S*v), a*yb*1.04 + .02*S, 0], 20, 10, { A:.55 });
+      g.patch(0, (a, v) => [X(mix(e0 + .14*S, jab(v), a)), v*yb, 0], 26, 22, { A:S*.0125, N:5.2, seed:.2, G:-.5 });
+      const rope = (P, w, n, len) => g.patch(4, (a, v) => {
+        const p = P(a), q = P(Math.min(1, a+.01)), p2 = P(Math.max(0, a-.01)); let dx = q[0]-p2[0], dy = q[1]-p2[1]; const l = Math.hypot(dx, dy) || 1;
+        return [p[0] - dy/l*(v-.5)*w, p[1] + dx/l*(v-.5)*w, 0]; }, 90, 6, { A:w*.22, N:len });
+      const fringe = (P, w) => rope(P, w, 0, 74);
+      fringe(a => [X(jab(a)), a*yb], .017*S, 74);
+      const n = Math.max(1, Math.round(W/2/(S*.5))), sw = W/2/n;
+      for (let i = n-1; i >= 0; i--) {
+        const a0 = i*sw - .012*S, a1 = (i+1)*sw + .035*S, dep = .235*S;
+        const by = a => dep*Math.pow(4*a*(1-a), .62)*1 + .004*S;
+        g.patch(5, (a, v) => [X(mix(a0, a1, a)), v*(by(a) + .055*S), 0], 26, 12, { A:.6 });
+        g.patch(1, (a, v) => [X(mix(a0, a1, mix(a, a, v))), v*by(a), 0], 34, 26, { A:S*.0085, N:5 });
+        fringe(a => { const k = .004 + a*.992; return [X(mix(a0, a1, k)), by(k)]; }, .019*S);
+      }
+    }
+    // sash
+    const sag = ss(1.55, 2.5, t), fall = Math.pow(cl((t - 2.35)/1.15), 2.1);
+    const yS = H*.455, kx = cx, ky = yS + sag*.10*S + fall*H*.75, eY = yS - .005*S + fall*H*.62;
+    const alive = t < 3.6, bre = Math.sin(idle*1.3)*.002*S, sq = ss(0, .22, t) - ss(.22, .5, t);
+    if (!alive) return;
+    for (const s of [-1, 1]) {
+      const f = (off, w0) => (a, v) => {
+        const x = kx + s*mix(W/2 + .03*S, .012*S, a), y = mix(eY - .012*S*(1-a), ky, Math.pow(a, 1 + 1.1*sag)) + .010*S*Math.sin(a*3.1);
+        const w = mix(.098, .036, Math.pow(a, 2.2))*S*w0; return [x, y + (v-.5)*w + off, .02*S*Math.sin(v*3.14)]; };
+      g.patch(5, f(.022*S, 1.25), 16, 8, { A:.6 });
+      g.patch(3, f(0, 1), 30, 14, { A:S*.0062, N:15, seed:s });
+    }
+    // bow: right tail pulled first, then left
+    const pR = io((t - .30)/.95), pL = io((t - .85)/.95), gone = ss(1.55, 1.85, t);
+    const b = S*.245*(1 - .05*sq);
+    const tail = (s, p, off, k) => {
+      const L = mix(.45, .88, p)*S + bre*3, sway = Math.sin(t*3.1 + s)*.035*S*ss(.3, .8, t)*(1 - ss(2.2, 3.2, t));
+      const spread = mix(.115, .018 + (s > 0 ? .05 : 0), p)*S;
+      return (a, v) => {
+        const x = kx + s*(.012*S + spread*Math.pow(a, .8)) + sway*a*a + .012*S*Math.sin(a*5 + t*2)*ss(.3, .8, t)*a;
+        const w = mix(.040, mix(.155, .125, p), Math.pow(a, .65))*S, vv = s > 0 ? v : 1-v;
+        const y = ky + .01*S + a*L*(1 - .16*Math.abs(vv - .25)) ;
+        return [x + (v-.5)*w + off*.6, y + off, .020*S*Math.sin(a*7 + v*2.4)*a + .012*S*Math.sin(v*3.14)]; };
+    };
+    const loop = (s, p, off) => {
+      const k = 1 - p, dr = s*p*1.15 + s*.04, c = Math.cos(dr), n = Math.sin(dr);
+      return (a, v) => {
+        const vv = v - .5, l = b*k*(.94 + .07*Math.cos(vv*6.28) + .03*Math.cos(vv*12.6)), hh = b*(.15 + .98*Math.pow(a, .8)*(1 - .16*a*a*a))*Math.pow(k, .45);
+        const x = s*a*l, y = vv*hh - .05*b*a + .02*b*Math.sin(a*4);
+        return [kx + x*c - y*n + off*.6, ky + x*n*s*s + y*c + off + p*.02*S, .16*b*Math.sin(Math.pow(a, .8)*3.14)*Math.cos(vv*2.6)]; };
+    };
+    const tl = [[-1, pL], [1, pR]];
+    for (const [s, p] of tl) { g.patch(5, tail(s, p, .018*S), 22, 8, { A:.6 }); g.patch(3, tail(s, p, 0), 34, 14, { A:S*.0045, N:7, seed:s*1.7 }); }
+    for (const [s, p] of tl) if (p < .985) { g.patch(5, loop(s, p, .022*S), 16, 10, { A:.7 }); g.patch(2, loop(s, p, 0), 28, 22, { A:b*.075, N:15, seed:s*.8 }); }
+    const kr = .036*S*(1 - .25*gone + .12*sq), kh = kr*mix(1.1, .8, gone);
+    g.patch(3, (a, v) => { const q = (a-.5)*2, r = (v-.5)*2; const bl = 1 - .16*q*q; return [kx + r*kr*(1 - .14*q*q), ky + q*kh*bl, kr*.9*Math.sqrt(Math.max(0, 1 - r*r*.9))]; }, 14, 14, { A:S*.0022, N:16 });
+  }
+
+  function backdrop(g, sc, lum) {
+    const N = Math.max(6, Math.round(g.W/g.S*9));
+    g.patch(0, (a, v) => [a*g.W, v*g.H, 0], 30, 10, { A:g.S*.017, N, G:lum, T:sc, seed:.3 });
+  }
+  return { make, scene, backdrop, io, ss, cl, mix };
+})();
+</script>
+<script>{
+{ const when = new Date(CARD.date + 'T' + CARD.start + ':00' + CARD.offset), F = o => when.toLocaleString('en-GB', { timeZone:CARD.zone, ...o });
+  const W = { ...CARD, long:F({ weekday:'long' }) + ', ' + F({ day:'numeric', month:'long', year:'numeric' }) }, esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  document.querySelectorAll('[data-c]').forEach(e => e.textContent = W[e.dataset.c]);
+  document.getElementById('days').innerHTML = CARD.days.map(d => `<h3 data-r>${esc(d.day)}</h3><ul style="margin-top:4px">${d.list.map(([t, n]) => `<li data-r><time>${esc(t)}</time><b>${esc(n)}</b></li>`).join('')}</ul>`).join('');
+  document.title = `${CARD.groom} and ${CARD.bride} Nikah invitation`;
+  const loc = CARD.venue + ', ' + CARD.address, st = t => CARD.date.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
+  document.getElementById('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc);
+  document.getElementById('gc').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action:'TEMPLATE', text:`Nikah of ${CARD.groom} & ${CARD.bride}`, dates:st(CARD.start) + '/' + st(CARD.end), ctz:CARD.zone, location:loc }); }
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], { io, ss, cl } = Cloth;
+const film = !!window.FILM, calm = matchMedia('(prefers-reduced-motion:reduce)').matches && !film;
+const bow = $('#bow'), cur = $('#cur'), back = $('#back'), dust = $('#dust'), dc = dust.getContext('2d');
+const gb = Cloth.make(back), gc = Cloth.make(cur);
+const heros = $$('[data-h]'), revs = $$('[data-r]'), lamps = $$('[data-l]');
+let start = null, sized = '', done = false;
+if (film) $$('.nofilm').forEach(e => e.style.display = 'none');
+function size() {
+  const w = back.clientWidth, h = back.clientHeight, r = film ? devicePixelRatio : Math.min(2, devicePixelRatio || 1), k = w + 'x' + h;
+  if (k === sized) return; sized = k; const p = [Math.round(w*r), Math.round(h*r)];
+  gb?.size(...p); gc?.size(...p); [dust.width, dust.height] = p;
+}
+const motes = Array.from({ length:46 }, (_, i) => { const f = n => { const x = Math.sin(i*n + 1.3)*43758.5; return x - Math.floor(x); }; return [f(12.9), f(78.2), f(39.4), f(4.7)]; });
+let lastY = -1;
+function paint(now, t) {               // now: running clock, t: seconds after the tap (negative = closed)
+  size();
+  const y = scrollY, vh = innerHeight;
+  if (gb && (y !== lastY || film)) Cloth.backdrop(gb, -y/vh*.55, 1.5 - .6*cl(y/vh)), lastY = y;
+  if (gc && !done) { Cloth.scene(gc, t, now); if (t > 5) { done = true; cur.style.display = 'none'; } }
+  const lit = ss(3.0, 4.3, t);
+  lamps.forEach((g, i) => { const k = ss(3.0 + i*.14, 4.1 + i*.14, t), [ox, oy] = g.dataset.o.split(',');
+    g.style.opacity = k; g.setAttribute('transform', `translate(0 ${(1-k)*-46}) rotate(${(calm ? 0 : Math.sin(now*1.05 + i*1.7)*(1.3 + 5*(1 - ss(3.4, 7, t)))).toFixed(3)} ${ox} ${oy})`); });
+  heros.forEach(e => { const d = +e.dataset.h, k = io((t - 3.7 - d)/1.1); e.style.opacity = k; e.style.transform = `translateY(${((1-k)*22).toFixed(2)}px)`; });
+  const end = document.documentElement.scrollHeight - vh - y < 40;
+  revs.forEach(e => { const top = e.getBoundingClientRect().top - (e._d || 0), k = calm || end ? 1 : ss(.99, .80, 0) || cl((vh*.97 - top)/(vh*.17)), q = k*k*(3-2*k);
+    e._d = (1-q)*26; e.style.opacity = q; e.style.transform = `translateY(${e._d.toFixed(2)}px)`; });
+  dc.clearRect(0, 0, dust.width, dust.height);
+  if (lit > 0 && !calm) { const W = dust.width, H = dust.height; dc.fillStyle = '#ffdf9e';
+    for (const [a, b, c, d] of motes) { const px = (a + Math.sin(now*.25 + d*6.28)*.03)*W, py = (((b - now*(.012 + c*.02) - y/vh*.25)%1 + 1)%1)*H;
+      dc.globalAlpha = lit*(.15 + .55*Math.pow(.5 + .5*Math.sin(now*(1 + c*1.6) + d*6.28), 2)); dc.beginPath(); dc.arc(px, py, Math.min(W, H*.56)*(.0010 + .0022*c), 0, 6.29); dc.fill(); } }
+  bow.firstElementChild.style.opacity = t < 0 ? .82 + .18*Math.sin(now*2.4) : 1 - ss(0, .35, t);
+}
+const snd = $('#snd');
+const cue = () => { let p = null; try { p = parent.qalamNasheed; } catch (e) {} p = p || window.qalamNasheed; try { if (p) p.currentTime = 6.78; } catch (e) {} };   // the beat lands as the curtains part
+function open(e) { if (start !== null) return; start = performance.now(); snd.hidden = false; if (e) cue(); setTimeout(() => { document.body.classList.remove('shut'); bow.remove(); }, calm || !gc ? 0 : 4300); }
+bow.onclick = open;
+if (film) { const ring = document.createElement('div'); ring.style.cssText = 'position:fixed;z-index:9;left:50%;top:45.5%;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid #ffe6b0;background:#ffe6b033;opacity:0'; document.body.append(ring);
+  window.seek = (now, t, y) => { const k = cl((t + .25)/.8); ring.style.opacity = k > 0 && k < 1 ? (1-k)*Math.min(1, k*6) : 0; ring.style.transform = `scale(${.25 + k*.95})`;  document.body.classList.remove('shut'); scrollTo(0, y); paint(now, t); }; }
+else {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  const loop = n => { const t = start === null ? -1 : (n - start)/1000 + (calm || !gc ? 9 : 0); paint(n/1000, t); requestAnimationFrame(loop); };
+  if (!gc) open();
+  requestAnimationFrame(loop);
+}
+const day = Date.parse(CARD.date + 'T' + CARD.start + ':00' + CARD.offset);
+const tick = () => { const m = Math.max(0, Math.floor((day - Date.now())/6e4)); $('#cd').textContent = Math.floor(m/1440); $('#ch').textContent = Math.floor(m/60)%24; $('#cm').textContent = m%60; };
+tick(); setInterval(tick, 2e4);
+const link = () => { const n = $('#gname').value.trim(), yes = $('#gyes').selectedIndex === 0;
+  $('#send').href = 'https://wa.me/' + CARD.whatsapp + '?text=' + encodeURIComponent(`Assalamu Alaikum! ${n ? 'This is ' + n + '. ' : ''}${yes ? 'In sha Allah we will attend the Nikah of ' + CARD.groom + ' and ' + CARD.bride + '. Guests: ' + $('#gnum').value + '.' : 'Sorry, we are unable to attend the Nikah of ' + CARD.groom + ' and ' + CARD.bride + '. Our duas are with you.'}`); };
+$('#rsvp').addEventListener('input', link); link();
+$('#rsvp').onsubmit = e => e.preventDefault();
+$('#send').onclick = e => { if (!$('#gname').value.trim()) { e.preventDefault(); $('#msg').textContent = 'Please write your name first.'; $('#gname').focus(); } else $('#msg').textContent = 'WhatsApp will open with your reply ready to send.'; };
+}</script>
+<script src="nasheed.js" data-button="snd"></script>
+</body></html>
