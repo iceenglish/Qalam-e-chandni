@@ -24,7 +24,7 @@ section{position:relative;padding:62px 28px}
 #hall{position:absolute;inset:0;transform-origin:0 0;overflow:hidden}
 #sc{position:absolute;left:50%;top:50%;width:max(100cqw,56.250cqh);height:max(100cqh,177.778cqw);translate:-50% -50%}
 #sc>*{position:absolute;max-width:none}#sc img{display:block}
-#bk{inset:0;width:100%;height:100%;transform-origin:50% 62%}#ck{left:50%;width:70%;aspect-ratio:760/860;top:89.500%;transform-origin:50% 100%}#ck>img{position:absolute;inset:0;width:100%;height:100%}#ph{position:absolute;left:24%;top:18.300%;width:52%;height:70.500%;overflow:hidden;border-radius:50% 50% 0 0/33% 33% 0 0;background:#dfe6f2}#ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform-origin:54% 66%}
+#bk{inset:0;width:100%;height:100%;transform-origin:50% 62%}#ck{left:50%;width:70%;aspect-ratio:760/860;top:89.500%;transform-origin:50% 100%}#ck>img{position:absolute;inset:0;width:100%;height:100%}#ph{position:absolute;left:24%;top:18.300%;width:52%;height:70.500%;overflow:hidden;border-radius:50% 50% 0 0/33% 33% 0 0;background:#dfe6f2}#ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:54% 66%}
 .fl{position:absolute;width:1.900%;aspect-ratio:.5;translate:-50% -88%;border-radius:50% 50% 46% 46%/64% 64% 36% 36%;background:radial-gradient(ellipse at 50% 74%,#fff,#ffe9a6 36%,#ffb43c 70%,#ff8a1e00 100%);transform-origin:50% 90%}
 .fl::after{content:"";position:absolute;left:50%;top:50%;width:900%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#ffd98a88,#ffc45a22 38%,#ffc45a00 68%)}
 .pn{top:0;width:55.556%;height:100%}.pn.l{left:-5.600%;transform-origin:0 0}.pn.r{right:-5.600%;transform-origin:100% 0}.pn.r img,.fr.r img{transform:scaleX(-1)}.pn img,.fr img{width:100%;height:100%}
@@ -51,7 +51,7 @@ section{position:relative;padding:62px 28px}
 </style></head>
 <body class="shut">
 <main id="w">
-<section id="hero"><div id="hall"><div id="sc"><img id="bk" src="a/7ef6d75008ec.webp" alt="A ballroom hung with blue velvet curtains"><div id="ck"><div id="ph"><img id="pim" alt=""></div><img src="a/9d6e109bc2fd.webp" alt="An arch of roses"><i class="fl" style="left:20.79%;top:85.0%"></i><i class="fl" style="left:24.74%;top:86.86%"></i><i class="fl" style="left:28.16%;top:88.72%"></i><i class="fl" style="left:79.21%;top:85.0%"></i><i class="fl" style="left:75.26%;top:86.86%"></i><i class="fl" style="left:71.84%;top:88.72%"></i></div>
+<section id="hero"><div id="hall"><div id="sc"><img id="bk" src="a/7ef6d75008ec.webp" alt="A ballroom hung with blue velvet curtains"><div id="ck"><div id="ph"><img id="pim" alt="The bride and groom in the wedding hall"></div><img src="a/47dbe14ae829.webp" alt="An arch of roses"><i class="fl" style="left:20.79%;top:85.0%"></i><i class="fl" style="left:24.74%;top:86.86%"></i><i class="fl" style="left:28.16%;top:88.72%"></i><i class="fl" style="left:79.21%;top:85.0%"></i><i class="fl" style="left:75.26%;top:86.86%"></i><i class="fl" style="left:71.84%;top:88.72%"></i></div>
   <div id="warm"></div><div class="pn l"><img src="a/cb3898057526.webp" alt=""></div><div class="pn r"><img src="a/cb3898057526.webp" alt=""></div><div class="fr l"><img src="a/9a4804d3e4be.webp" alt=""></div><div class="fr r"><img src="a/9a4804d3e4be.webp" alt=""></div><img id="tp" src="a/a277519ec55f.webp" alt=""></div>
   <div id="night"></div><div class="bm a"></div><div class="bm b"></div><canvas id="dust" aria-hidden="true"></canvas></div>
  <div id="tx"><p data-h="0" style="margin-bottom:calc(var(--u)*9)">Together with their families</p><h1 data-w=".35" data-c="groom"></h1><p class="amp" data-h=".95">&amp;</p><h1 data-w="1.050" data-c="bride"></h1><p data-h="2.100">invite you to their wedding</p></div>
@@ -115,12 +115,12 @@ const CARD={
  letter2:'invite you to share the joy of our wedding. Please come, and keep us in your duas.',
  replyBy:'20 October 2027',
  whatsapp:'917078662106',   // RSVP messages come to this number
- hallPhoto:'a/27bda8560d05.webp',   // the photo under the arch of roses: put the couple's own photo here
+ hallPhoto:'a/abac6bc0ca61.webp',   // the photo under the arch of roses: put the couple's own photo here
  functions:[   // photos: one or two for each function. The last function opens to fill the screen with its photo.
-  {name:'Haldi', date:'2027-11-03', time:'4:00 pm', where:'Shaikh Residence, Arera Colony', note:'Wear yellow and stay for chai', photos:['a/7d347a186bbd.webp']},
-  {name:'Mehendi', date:'2027-11-04', time:'6:00 pm', where:'Shaikh Residence, Arera Colony', note:'Henna, bangles and old songs', photos:['a/c2baf6d0b675.webp']},
-  {name:'Nikah', date:'2027-11-05', time:'5:30 pm', where:'Gulmohar House, Shyamla Hills', note:'Dinner follows the ceremony', photos:['a/f99013c0462e.webp']},
-  {name:'Walima', date:'2027-11-07', time:'8:00 pm', where:'Siddiqui Gardens, Kohefiza', note:'Dinner under the lights', photos:['a/78a8027bf668.webp']}]
+  {name:'Haldi', date:'2027-11-03', time:'4:00 pm', where:'Shaikh Residence, Arera Colony', note:'Wear yellow and stay for chai', photos:['a/b7e9ec4331b5.webp']},
+  {name:'Mehendi', date:'2027-11-04', time:'6:00 pm', where:'Shaikh Residence, Arera Colony', note:'Henna, bangles and old songs', photos:['a/e116ac7bd4e6.webp']},
+  {name:'Nikah', date:'2027-11-05', time:'5:30 pm', where:'Gulmohar House, Shyamla Hills', note:'Dinner follows the ceremony', photos:['a/0e16c2cc0525.webp']},
+  {name:'Walima', date:'2027-11-07', time:'8:00 pm', where:'Siddiqui Gardens, Kohefiza', note:'Dinner under the lights', photos:['a/007fe60d9d41.webp']}]
 };
 /* --------------------------------------------- */
 </script>
