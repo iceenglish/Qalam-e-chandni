@@ -1154,7 +1154,8 @@ const FAQ = [
   { q: "Does the card have music?", a: "Yes, Gold and Platinum cards come with a background nasheed or soft instrumental music.", k: "music nasheed song sound audio gana awaaz" },
   { q: "Can I get my own name or text on a frame?", a: "Yes. Send us any name, ayat or text you like. In the price calculator, choose the custom design and your size.", k: "custom customise customize name naam text ayat ayatul kursi bismillah apna likhwana likha" },
   { q: "How are frames packed?", a: "In multi-layer bubble wrap, inside a strong box.", k: "pack packed packing packaging safe break broken toot damage tootega" },
-  { q: "How long does it take, and how do I pay?", a: "Please ask us on WhatsApp. We will tell you there for your order.", w: 1, k: "time days din long kab when ready urgent jaldi fast pay payment upi cod cash advance paise refund return cancel" }
+  { q: "How long does it take?", a: "A digital wedding card is ready in under 12 hours. A frame takes 7 to 15 days.", k: "time long days day hours hour din ghante kab when ready urgent jaldi fast taiyar tayyar banega banta lagega lagenge" },
+  { q: "How do I pay?", a: "Payment is by UPI.", k: "pay payment upi gpay phonepe paytm cod cash advance dena dene" }
 ];
 const faqBox = $("faq"), talk = $("talk");
 function say(text, who, link) {
@@ -1178,7 +1179,7 @@ function answer(asked, f) {
   }, 650);
 }
 // Words found in many questions count less than words such as "photo" or "music"
-const COMMON = "delivery card cards frame frames wedding silver gold platinum pack price rate cost kitne kitna kaise karna karu order when send open apna".split(" ");
+const COMMON = "delivery card cards frame frames wedding silver gold platinum pack price rate cost kitne kitna kaise karna karu order send open apna".split(" ");
 function findAnswer(text) {
   const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   let best = null, top = 0;
